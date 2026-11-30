@@ -388,3 +388,140 @@ mutations are made to the machines and the runtime. Every failing seed
 is kept and recorded as a bug in the product, a fault in the simulation,
 or a question about policy. A seed is never dropped or loosened to make
 CI pass.
+
+## Addendum: 2026-11-30, what building the foundation established
+
+`bolt11`, `macaroon`, `stoa_crypto` and the new `stoa_secret` now exist.
+Building them showed that some rules above were wrong or incomplete.
+Where this addendum differs from them, it replaces them. Nothing that
+pays or accepts a payment exists yet.
+
+### Verifying an invoice
+
+- **A valid signature does not prove who sent an invoice.** Key recovery
+  finds a key for almost any signed data. If someone changes an invoice
+  and recomputes its checksum, it usually still verifies, but with
+  another payee key. An `n` field does not prevent this, because changing
+  one bit of its tag can turn it into a field that is ignored. Rule 1 of
+  "Before paying" is still required, but it does not identify the sender.
+  If the caller expects a payee, a `Payable` can be built only when the
+  invoice's payee equals it. If not, the policy must say that only the
+  channel (rule 8) identifies the sender. There is no default.
+- **Keys are recovered in Gleam, and OpenSSL checks the result.** OTP 29
+  verifies secp256k1 signatures, and no recovery function was found in
+  its `crypto` or `public_key` exports. `bolt11` recovers the key with
+  integer arithmetic and accepts the invoice only if OTP then verifies
+  the signature with that key. All the inputs are public, so timing
+  reveals no secret. The code must never be given one. This settles the
+  open question about recovery without adding a dependency. If OpenSSL
+  lacks the curve, every invoice is refused.
+- **Stoa follows BOLT11 as of commit `1914628`** (19 October 2026), with
+  the BOLT 1 and BOLT 9 rules that it uses. An invoice has exactly one
+  payment hash and one payment secret. A wrong length in `p`, `s`, `h` or
+  `n` is refused. Two readers could pick different values from repeated
+  fields, so only `f` and `r` may repeat. The package lists every place
+  where it is stricter than the specification.
+
+### Before paying
+
+These add to the rules above.
+
+- **The wallet gets the exact text that was verified,** and pays the
+  amount that was checked. It may not parse the invoice again and choose
+  other fields, round the amount, or pay an on-chain fallback address,
+  because an on-chain payment reveals no preimage. A wallet that cannot
+  promise this cannot be used.
+- **The policy limits the final CLTV delta and the total delay.** An
+  invoice can ask for a huge delta, and a payment that fails slowly can
+  lock up funds for that long.
+- **Time is checked both ways.** The policy limits how far in the future
+  an invoice's timestamp may be and how long the invoice may last. An
+  invoice's expiry never releases a reservation, because its payment may
+  still be in flight.
+- **The spending total has a scope.** A policy has a limit for each
+  origin and one across all origins. Each covers a period that the policy
+  states, and a reservation counts towards both limits before anything is
+  paid. An L402 challenge has no amount, so a server can always ask for
+  the limit on one payment.
+- **The wallet confirms its own network.** Invoice prefixes do not tell
+  testnet3 from testnet4, or one custom signet from another.
+- **A reservation covers the whole verified invoice.** Two invoices can
+  share a payment hash but have different payees or amounts, so the
+  reservation stores the exact text and its hash. Once a payment hash is
+  reserved, a different invoice with that hash is refused.
+- **A missing payment has not necessarily failed.** A crash can come
+  before, during or after a send. The wallet contract must make `pay`
+  idempotent for the payment hash and the exact invoice. A lookup returns
+  one of four results: settled with its preimage, still in flight, failed
+  for good, or unknown. "Failed for good" means that no part of any
+  attempt can still settle. "Not found" is unknown, unless the wallet can
+  prove that it never started the payment and never will.
+
+### What a proof shows
+
+- **A preimage is exactly 32 bytes.** A `Paid` value requires that, as
+  well as the matching hash.
+- **A preimage shows that the invoice was paid, not who paid it.** Anyone
+  who learns the preimage can present it, including nodes on the payment's
+  route. With single use, the first one to present it wins. Stoa never
+  treats a proof as the payer's identity. A service that needs identity
+  must check it separately.
+
+### Macaroons
+
+- **Every caveat must be recognised and satisfied.** Verification takes a
+  function that reads each caveat into the caller's own type, so it
+  refuses one that it cannot read. It also takes a function that judges
+  each caveat. It looks at no caveat until the signature has been
+  checked. A caller that reads every caveat into a permissive type can
+  still weaken its own checks, and no type prevents that.
+- **All the caveats must hold.** An added one can then only narrow what
+  the token allows. Aperture checks each known caveat against the one
+  before it, and then checks only the last.
+- **One token can cover several services.** Aperture adds caveats for
+  each of them. Before `l402` is built, its record must define a type for
+  a caveat about another service. It may be skipped only when the token's
+  own signed service list shows that it does not apply to this one. Any
+  other unknown caveat is refused. That record must also define how the
+  `preimage=` caveat is read.
+
+### Refunds
+
+A refund invoice has no amount, so it cannot become a `Payable`. Refunds
+get a type of their own. It can be built only from a verified refund
+invoice with no amount and the refund amount fixed when the session moved
+to `Closing`. It has its own limits on fees and CLTV, and the same
+reservation and lookup rules as a payment. It cannot be used for any
+other payment.
+
+### Packages and tools
+
+| Package | What it holds |
+| --- | --- |
+| `stoa_secret` | The opaque `Secret(value)` type that the other packages share. It depends only on the standard library. |
+
+- **Released protocol packages may use only `gleam_stdlib` and the Stoa
+  packages that this record allows.** Any other dependency must be added
+  to the linter's table, with a reason. Their tests may use `stoa_crypto`
+  as a development dependency, so that they test the production
+  functions. Lint R23 checks these rules in source and in `gleam.toml`,
+  and refuses unknown package names.
+- **`stoa_runtime` may also use `bolt11` and `stoa_secret`,** for the
+  types that its interfaces need. The linter still enforces the first
+  addendum's narrower rule. The change that creates `stoa_runtime`
+  updates it.
+- **A macaroon's root key has at least 32 bytes.** This refuses weak
+  keys, and an unset setting that becomes an empty one.
+- **The tests for the pure machines live with `stoa`.** They are the
+  second layer of testing, and they stay in that package's `test/`
+  directory. `stoa_sim` is only for the real runtime.
+- **A confirmed write is a typed value.** An effect that depends on a
+  durable write takes a value that only the event confirming that write
+  can make. A step without that event then cannot build the effect. The
+  types cannot check what a database actually stored, so the interface
+  contract and the fault tests must still cover that.
+- **Weft must work with injected time before the runtime is built.** The
+  runtime's named timeouts, deadlines and clocks must all come from the
+  caller. Running a seed twice must give the same order of messages. A
+  short test with Weft must show this first. If it cannot, the runtime's
+  design changes before any of it is built.
