@@ -1,0 +1,101 @@
+[
+ {
+  "name": "one service",
+  "root_key": "46986f58bd55885c0b452920b9b8aa1cf6984515c4ffe0c2322d816da9689d43",
+  "identifier": "0000719c373b9595ccf102912f572289c57152027be8294c4835b036642d045eef4f978dbe60416449f817fd1e8edcf3875a76e95029c7f5e511a34b767e217519cc",
+  "payment_hash": "719c373b9595ccf102912f572289c57152027be8294c4835b036642d045eef4f",
+  "token_id": "978dbe60416449f817fd1e8edcf3875a76e95029c7f5e511a34b767e217519cc",
+  "preimage": "e17f1a8dae3b14795239258caa2e8f354203c9b96a058cfd8fded40b4e6d3bff",
+  "lookup_key": "43344e8479b38e5a745a447ffd2df3c198270cb79b5506561ed584dc162764f0",
+  "token": "AgEEbHNhdAJCAABxnDc7lZXM8QKRL1ciicVxUgJ76ClMSDWwNmQtBF7vT5eNvmBBZEn4F/0ejtzzh1p26VApx/XlEaNLdn4hdRnMAAIRc2VydmljZXM9c2VhcmNoOjAAAh5zZWFyY2hfY2FwYWJpbGl0aWVzPXF1ZXJ5LGxpc3QAAh1zZWFyY2hfdmFsaWRfdW50aWw9MTcwMDAwMzYwMAAABiD7kOHdluYQ2g/82MXgYXvwKIrxFcS7NJ/NH3unOrvq5g==",
+  "invoice": "lnbc210n1pj48ugqpp5wxwrwwu4jhx0zq539atj9zw9w9fqy7lg99xysddsxejz6pz7aa8sdqjfs6rqv3qwejkxar0wgcqzpgxqzjcsp5q2jtx2phy8xwcvnvxvtwnfak7pr0lf07zpg42a36vhc5dr70rg8q9qrsgq7jg6wauc6hpzwjc2awl48aaq94jkr3hjznel23zdsj45kghy0lz58kvh3thegg05tng4lpv7em7rhtw3efea7qzrnc9hncac3krc3xspfawzq9",
+  "caveats": [
+   "services=search:0",
+   "search_capabilities=query,list",
+   "search_valid_until=1700003600"
+  ],
+  "aperture_accepts": true
+ },
+ {
+  "name": "two services",
+  "root_key": "abb07179e5a4e7933fb7e88f49de89e523c4bb00f41f94bf4e3eb7ae0858400b",
+  "identifier": "00000cb68627c5cade1796554edf898662a2b1b7860ed1fe1a8206edcf5e64056ac53d70ffeb09ef72ae60a52e39962129962927b495659e730a3e8b0c9a6d01f2b4",
+  "payment_hash": "0cb68627c5cade1796554edf898662a2b1b7860ed1fe1a8206edcf5e64056ac5",
+  "token_id": "3d70ffeb09ef72ae60a52e39962129962927b495659e730a3e8b0c9a6d01f2b4",
+  "preimage": "dbd26a827a96b4577fbcbdd09eea73b8b341708e6a0a92964aa07eb9eda4c029",
+  "lookup_key": "91d9808ef3456e1b812d49b02ac299ba785cb91d5e96aab8f1ddd8e18b07ebf4",
+  "token": "AgEEbHNhdAJCAAAMtoYnxcreF5ZVTt+JhmKisbeGDtH+GoIG7c9eZAVqxT1w/+sJ73KuYKUuOZYhKZYpJ7SVZZ5zCj6LDJptAfK0AAIZc2VydmljZXM9c2VhcmNoOjAsb3RoZXI6MQACHnNlYXJjaF9jYXBhYmlsaXRpZXM9cXVlcnksbGlzdAACHW90aGVyX2NhcGFiaWxpdGllcz1xdWVyeSxsaXN0AAIdc2VhcmNoX3ZhbGlkX3VudGlsPTE3MDAwMDM2MDAAAhxvdGhlcl92YWxpZF91bnRpbD0xNzAwMDAzNjAwAAAGICczeihCS7BgoHztHuJqQBPDYWf1IdynLgyLW6HsKn9M",
+  "invoice": "lnbc210n1pj48ugqpp5pjmgvf79et0p09j4fm0cnpnz52cm0psw68lp4qsxah84ueq9dtzsdqjfs6rqv3qwejkxar0wgcqzpgxqzjcsp5q2jtx2phy8xwcvnvxvtwnfak7pr0lf07zpg42a36vhc5dr70rg8q9qrsgqh7j8fps44djc22j5f4j9xawzwn7elu3ze6y8r3gwl8l8qz8z44j8fan4hq9hn92ez0arj0vwufcxr6qp0s77ghyfhklutvq8nj2gx3sp6dncxf",
+  "caveats": [
+   "services=search:0,other:1",
+   "search_capabilities=query,list",
+   "other_capabilities=query,list",
+   "search_valid_until=1700003600",
+   "other_valid_until=1700003600"
+  ],
+  "aperture_accepts": true
+ },
+ {
+  "name": "the other service",
+  "root_key": "096487432ff5c7e3a991e50e78574f3f77e044e162f0ddfba80f051fdebd030f",
+  "identifier": "000099692cb7c2c7dc35101392d7779dadc802267a664555d4b98712c4774c1f2b57f3e07567f77ceedf3a27a184cdd6e0c70ee90a33301c2b6d018e2ca46badd998",
+  "payment_hash": "99692cb7c2c7dc35101392d7779dadc802267a664555d4b98712c4774c1f2b57",
+  "token_id": "f3e07567f77ceedf3a27a184cdd6e0c70ee90a33301c2b6d018e2ca46badd998",
+  "preimage": "4199b49251818c40bc863b910d03f913515ccfbaed624e3b4304310443bce7ff",
+  "lookup_key": "861b3fe0b43eeb578927cbb856378c3fcfc2efd03e8ea59ded9efa1a93bb9ebe",
+  "token": "AgEEbHNhdAJCAACZaSy3wsfcNRATktd3na3IAiZ6ZkVV1LmHEsR3TB8rV/PgdWf3fO7fOiehhM3W4McO6QozMBwrbQGOLKRrrdmYAAIQc2VydmljZXM9b3RoZXI6MQACHW90aGVyX2NhcGFiaWxpdGllcz1xdWVyeSxsaXN0AAIcb3RoZXJfdmFsaWRfdW50aWw9MTcwMDAwMzYwMAAABiAmzG+FSvcd8nXkkwTyNAooAh1iwp2RVQBAkdj5zuwqNw==",
+  "invoice": "lnbc50n1pj48ugqpp5n95jed7zclwr2yqnjtth08ddeqpzv7nxg42afwv8ztz8wnql9dtsdqjfs6rqv3qwejkxar0wgcqzpgxqzjcsp5q2jtx2phy8xwcvnvxvtwnfak7pr0lf07zpg42a36vhc5dr70rg8q9qrsgq3a2eett4cm0tnzv939aqsevsra0dkqpkdxkc86na2eel2qfdr3lqlm5hv65eprn2qgqpscvmqt69mca2ztf2ddt76vxnck2xt53263sq82j229",
+  "caveats": [
+   "services=other:1",
+   "other_capabilities=query,list",
+   "other_valid_until=1700003600"
+  ],
+  "aperture_accepts": false
+ },
+ {
+  "name": "no expiry",
+  "root_key": "1b196ea93c690ee3b4759ff0b7417665a597222951c36e056d81c70ef1d63d5d",
+  "identifier": "0000a3aa58b93826ba17e0aabbcabc748e77f8b847e4ae382c970f4595d02115aebe8f47178a61aabf92b311577de70cb98f233a17371ebcb0b04d237b38d9f1711c",
+  "payment_hash": "a3aa58b93826ba17e0aabbcabc748e77f8b847e4ae382c970f4595d02115aebe",
+  "token_id": "8f47178a61aabf92b311577de70cb98f233a17371ebcb0b04d237b38d9f1711c",
+  "preimage": "d0a35f497b0dadf1c8d0f96004e7e38e77cece88d88feac7509532791601ff41",
+  "lookup_key": "859badb18f69cd725795e6f743dd3f3b0ed13d21c6e5a1eccf4b5aa08ac7d7eb",
+  "token": "AgEEbHNhdAJCAACjqli5OCa6F+Cqu8q8dI53+LhH5K44LJcPRZXQIRWuvo9HF4phqr+SsxFXfecMuY8jOhc3HrywsE0jezjZ8XEcAAIRc2VydmljZXM9c2VhcmNoOjAAAh5zZWFyY2hfY2FwYWJpbGl0aWVzPXF1ZXJ5LGxpc3QAAAYgvKWAHGRWPyjqYyhyxPlCZnDx1tT/DFR8rUlx8IhQRpI=",
+  "invoice": "lnbc210n1pj48ugqpp55w493wfcy6ap0c92h09tcaywwluts3ly4cuze9c0gk2aqgg446lqdqjfs6rqv3qwejkxar0wgcqzpgxqzjcsp5q2jtx2phy8xwcvnvxvtwnfak7pr0lf07zpg42a36vhc5dr70rg8q9qrsgq8vja6y3z6jjejn7hxlccakzxm3xj4ffkm8hdkm7refkg5escf9f5u6aaz4q8x6vvkyvhrcwvhl0kzhu6q6gv39jerdm7uap2mrhrclqqtepxay",
+  "caveats": [
+   "services=search:0",
+   "search_capabilities=query,list"
+  ],
+  "aperture_accepts": true
+ },
+ {
+  "name": "empty capabilities",
+  "root_key": "d1a57e83d7ac6a6488d0da0b8cc7e0d88216236fcaf5a162f98c57e8c09e80c0",
+  "identifier": "0000951c490783a8c9e7418349e2a7060d9006deef3733caf68f1c6e59d9bd3cae0be54b1652b68286d65a2f1f52cde927bd3dab0df592a9ae585d87bd49a5029f25",
+  "payment_hash": "951c490783a8c9e7418349e2a7060d9006deef3733caf68f1c6e59d9bd3cae0b",
+  "token_id": "e54b1652b68286d65a2f1f52cde927bd3dab0df592a9ae585d87bd49a5029f25",
+  "preimage": "63dd975a846c31aea4433e20c6f9497bfa36de22991f1bf6538e2596135c7d39",
+  "lookup_key": "45d3825306c86f5bbe0cfe30316dc48374f69b1f1ad55d252be54e9dca344671",
+  "token": "AgEEbHNhdAJCAACVHEkHg6jJ50GDSeKnBg2QBt7vNzPK9o8cblnZvTyuC+VLFlK2gobWWi8fUs3pJ709qw31kqmuWF2HvUmlAp8lAAIRc2VydmljZXM9c2VhcmNoOjAAAhRzZWFyY2hfY2FwYWJpbGl0aWVzPQACHXNlYXJjaF92YWxpZF91bnRpbD0xNzAwMDAzNjAwAAAGIJit+D1rSnn2DLvGR+zraWsdQQ1xk7aPaRPNUdZaB6OB",
+  "invoice": "lnbc210n1pj48ugqpp5j5wyjpur4ry7wsvrf832wpsdjqrdamehx090drcudevan0fu4c9sdqjfs6rqv3qwejkxar0wgcqzpgxqzjcsp5q2jtx2phy8xwcvnvxvtwnfak7pr0lf07zpg42a36vhc5dr70rg8q9qrsgqsxuznrdpn590cnqkep8fv5tfvt88t3ql2xxdvpu4snqpnsjfkhwxu5mwf245audn6m425h7nxf5qv6k9223w9vh3nrn6fcfj2q9e2lsqw88m98",
+  "caveats": [
+   "services=search:0",
+   "search_capabilities=",
+   "search_valid_until=1700003600"
+  ],
+  "aperture_accepts": true
+ },
+ {
+  "name": "no caveats",
+  "root_key": "8c673b86e9944a77d5b62606f18a6812d3a8f04aa09c2fabd00eccee06a0deab",
+  "identifier": "0000c57de2efb4687f69a86352af39a3cef44f56f9e85881fdf145019d3c49bc17b34aa34dfaba9de7e03750c9a22da97d1c9ca6c0b5a259eb9af916b2c9ad2cf95c",
+  "payment_hash": "c57de2efb4687f69a86352af39a3cef44f56f9e85881fdf145019d3c49bc17b3",
+  "token_id": "4aa34dfaba9de7e03750c9a22da97d1c9ca6c0b5a259eb9af916b2c9ad2cf95c",
+  "preimage": "54a55a91eaa7b2381ee9d1f34618929e373156e2e3f0ddb309dbe6b1d6efcf91",
+  "lookup_key": "7999c3afc57f5236b803a9651d6859f763c9e9c43ce77232b6710a6d87497b7f",
+  "token": "AgEEbHNhdAJCAADFfeLvtGh/aahjUq85o870T1b56FiB/fFFAZ08SbwXs0qjTfq6nefgN1DJoi2pfRycpsC1olnrmvkWssmtLPlcAAAGIOiOjrA08Om52U81Vmm15BX3kfKHVa/gTb/X0iCv/UM1",
+  "invoice": "lnbc01pj48ugqpp5c4779ma5dplkn2rr22hnng7w7384d70gtzqlmu29qxwncjduz7esdqjfs6rqv3qwejkxar0wgcqzpgxqzjcsp5q2jtx2phy8xwcvnvxvtwnfak7pr0lf07zpg42a36vhc5dr70rg8q9qrsgq0xu6gx0ethfyvfs83367wrqcs67wkwvxpkpmlzxqu70ct3jyjxwn4f63umqzta9ggp5huhc04q3rqlz347vc3yutg7s4464rjkdz9fcqd9dc8m",
+  "caveats": [],
+  "aperture_accepts": true
+ }
+]

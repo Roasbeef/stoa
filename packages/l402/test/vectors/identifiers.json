@@ -1,0 +1,79 @@
+[
+ {
+  "name": "valid",
+  "bytes": "000078409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320dd",
+  "aperture_reads": true,
+  "payment_hash": "78409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a",
+  "token_id": "16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320dd"
+ },
+ {
+  "name": "extra byte",
+  "bytes": "000078409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320dd00",
+  "aperture_reads": true,
+  "payment_hash": "78409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a",
+  "token_id": "16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320dd"
+ },
+ {
+  "name": "missing last byte",
+  "bytes": "000078409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320",
+  "aperture_reads": true,
+  "payment_hash": "78409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a",
+  "token_id": "16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c02632000"
+ },
+ {
+  "name": "one byte of the token id",
+  "bytes": "000078409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a16",
+  "aperture_reads": true,
+  "payment_hash": "78409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a",
+  "token_id": "1600000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "name": "no token id",
+  "bytes": "000078409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ },
+ {
+  "name": "part of the hash",
+  "bytes": "000078409e0ad94d6888150e4c103979934063f5",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ },
+ {
+  "name": "only a version",
+  "bytes": "0000",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ },
+ {
+  "name": "half a version",
+  "bytes": "00",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ },
+ {
+  "name": "empty",
+  "bytes": "",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ },
+ {
+  "name": "version 1",
+  "bytes": "000178409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320dd",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ },
+ {
+  "name": "version 256",
+  "bytes": "010078409e0ad94d6888150e4c103979934063f5deeb5eaa883c611ec2e5ef034b1a16a589420c15efa197e80ec7952f98af4febe0fe710e11d5887c558c026320dd",
+  "aperture_reads": false,
+  "payment_hash": "",
+  "token_id": ""
+ }
+]
