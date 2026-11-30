@@ -17,14 +17,17 @@ HTTP 402:
 
 ## Status
 
-Stoa cannot make or accept a payment yet. Its foundation is built: reading
+Stoa cannot make a payment yet. Its foundation is built: reading
 BOLT11 invoices and checking their signatures (`bolt11`), the macaroons
 that L402 uses (`macaroon`), the cryptography they need (`stoa_crypto`),
 and a type for values that must not be printed (`stoa_secret`). The
 project's own linter keeps the packages apart.
 
-L402, MPP, the spending policy, the payment state machines, their runtime
-and their simulation do not exist. The API will change, and no outside
+L402's challenges, credentials and token checks (`l402`) are built too.
+Their design, ADR-002, is still a proposal.
+
+MPP, the spending policy, the payment state machines, their runtime and
+their simulation do not exist. The API will change, and no outside
 reader has reviewed any of this, so do not use it with real money.
 
 The specifications for L402 and MPP are drafts. `docs/adr/001-design.md`

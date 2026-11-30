@@ -25,7 +25,8 @@ convenience disagree, follow the rule.
 | `macaroon` | Built. The encodings, the HMAC chain, and checking caveats. |
 | `stoa_crypto` | Built. The functions the others take as arguments, on OTP's `crypto`. |
 | `lint` | Built. Stoa's own linter. It is not a library. |
-| `l402`, `mpp`, `stoa` | Not built. |
+| `l402` | Built. Challenges, credentials and token checks. It cannot pay (ADR-002, proposed). |
+| `mpp`, `stoa` | Not built. |
 | `stoa_runtime`, `stoa_sim` | Not built. |
 
 No state machine exists yet, and nothing here can make a payment.
