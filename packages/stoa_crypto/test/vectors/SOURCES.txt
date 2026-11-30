@@ -1,0 +1,15 @@
+Where these vectors come from
+=============================
+
+wycheproof_secp256k1.json
+  testvectors_v1/ecdsa_secp256k1_sha256_p1363_test.json from
+  C2SP/wycheproof at commit c0cfeee0654850a5f407628a00381e6e685227cd.
+  SHA-256 of the original:
+  7a339efc7134fb2495cd32afdbd692e0f86427d3c24e9073f6a7d858bb8788d2
+  scripts/vectors/trim_wycheproof.py removed the keys' other encodings, the
+  flags and the notes. It kept every test. bolt11's tests read this file too.
+  Licence: Apache 2.0, in LICENSE-wycheproof.txt.
+
+HMAC-SHA256 and SHA-256
+  The test values in stoa_crypto_test.gleam are from RFC 4231 and FIPS
+  180-4's published examples.

@@ -1,0 +1,16 @@
+name = "stoa_crypto"
+version = "0.1.0"
+description = "The cryptographic functions that Stoa's protocol packages take as arguments, built on OTP's crypto."
+licences = ["MIT"]
+gleam = ">= 1.19.2"
+
+[dependencies]
+gleam_stdlib = ">= 1.0.0 and < 2.0.0"
+stoa_secret = { path = "../stoa_secret" }
+
+[dev_dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"
+gleam_json = ">= 3.1.0 and < 4.0.0"
+simplifile = ">= 2.7.0 and < 3.0.0"
+bolt11 = { path = "../bolt11" }
+macaroon = { path = "../macaroon" }
