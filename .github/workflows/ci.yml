@@ -1,0 +1,80 @@
+# Runs `make check` on Linux and macOS.
+#
+# The job can only read the repository and uses no secrets. Both jobs check
+# each download against the SHA-256 that Pondline's CI uses for it. Pondline
+# also builds its own OpenSSL 3.5, because it needs post-quantum algorithms
+# that Ubuntu's does not have. Stoa needs only secp256k1, so it uses the
+# system's OpenSSL. Some systems leave that curve out, so both jobs check
+# for it before they run the tests.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-arm64:
+    name: macOS arm64
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install OTP 29 and Gleam 1.19.2
+        run: |
+          set -euo pipefail
+          brew update
+          brew install erlang
+          curl -fsSL -o /tmp/gleam.tar.gz https://github.com/gleam-lang/gleam/releases/download/v1.19.2/gleam-v1.19.2-aarch64-apple-darwin.tar.gz
+          echo "fa7c6113e162ab1d979f72e7dde3e907b87e4b30c518af178768e577d180324d  /tmp/gleam.tar.gz" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf /tmp/gleam.tar.gz -C "$RUNNER_TEMP/bin" gleam
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Check OTP and secp256k1
+        run: erl -noshell -noinput -eval '"29" = erlang:system_info(otp_release), true = lists:member(secp256k1, crypto:supports(curves)), io:format("~p~n", [crypto:info_lib()]), halt(0).'
+
+      - name: Run every check
+        run: make check
+
+  linux-x86_64:
+    name: Linux x86_64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install OTP 29.1.2 and Gleam 1.19.2
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/otp.tar.gz https://builds.hex.pm/builds/otp/ubuntu-24.04/OTP-29.1.2.tar.gz
+          echo "2cfca446976fc61962585a1c77e5d11ddb6f5fed83e84668a2c4acfaad60d22e  /tmp/otp.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/otp" "$RUNNER_TEMP/bin"
+          tar -xzf /tmp/otp.tar.gz -C "$RUNNER_TEMP/otp" --strip-components=1
+          (cd "$RUNNER_TEMP/otp" && ./Install -minimal "$RUNNER_TEMP/otp")
+          curl -fsSL -o /tmp/gleam.tar.gz https://github.com/gleam-lang/gleam/releases/download/v1.19.2/gleam-v1.19.2-x86_64-unknown-linux-musl.tar.gz
+          echo "2ba2afb66ca9f6dcc01a4a6e9169b6942963bad6483bec9571ddc078cfe6f41f  /tmp/gleam.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gleam.tar.gz -C "$RUNNER_TEMP/bin" gleam
+          echo "$RUNNER_TEMP/otp/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Check OTP and secp256k1
+        run: erl -noshell -noinput -eval '"29" = erlang:system_info(otp_release), true = lists:member(secp256k1, crypto:supports(curves)), io:format("~p~n", [crypto:info_lib()]), halt(0).'
+
+      - name: Run every check
+        run: make check
