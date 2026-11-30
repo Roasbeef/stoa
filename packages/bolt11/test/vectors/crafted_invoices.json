@@ -1,0 +1,128 @@
+[
+ {
+  "name": "named",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpgpe0kwzd",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqecql6k9pg",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "named, high s",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamvwe0tha6grneewq9u3rza294kppq46shn5zw3yqn9nw4y2753s0qqakunrz",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, high s",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdewyjduns0apd9nk28n3xvc0dkjj5xd9zkvz2wpx82psmjm2l3pkspuuv73a",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "named, wrong key",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqnp4qwn75w2rera0sm0l4f4mempu3raykwgjt0pq9vrnej3cpjhtxwuw5d6lrstkckmlu0qwql2ctk4uhfslyvn5s9rzs9ml98rt0agc8j8ssgmt84ckrj2rt0rp8rtg699pwatlza8kkdqna6wjkkd0yyqw3d9sqzzzers",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": false
+ },
+ {
+  "name": "named, not a point",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwn5lxhtmxwnfnaupfzru60x3fvn90vvgwax5m0h8ynjzqdchfzqmghsrc4s224vnhjjuvclhfz988xdlx39zx5d25vd0qcr8l8e8nyttfsq0p3fay",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": false
+ },
+ {
+  "name": "two payment secrets",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqsp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqsjgek07t72zcpen4xhn46vryfgyavn20dz9rkehnvsn2ue3d5sjr9wkn6jt7fclj093ms8wg0hjpzjxxhrf84tw2tltgj922jvlendsp9pxkgc",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "two keys",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqr39zg4xnvhwasgt53snx73ajxv0cxn2rksd0rfqt22n8f45yzee4e22rpmyd88588547yhvmce3uya2gjvvz7f2drce9c4en08wrqvqpydk92v",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "wrong length key is ignored by lnd",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp5qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwn9qrsgq54trf7j3f785det2dwusau0geurha4vtgn42ntzpxntpufgwrkkn7kjkgsve97dqq85h7rm6e9yjr7afhw5yzk7qvc438s8u3gmfyysqh0kvql",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "named, recovery id 0",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpgqyezmll",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, recovery id 0",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqecql6k9pg",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "named, recovery id 1",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpgpe0kwzd",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, recovery id 1",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqecpzvzsu6",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "named, recovery id 2",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpgzhurcvj",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, recovery id 2",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqeczvlhxj9",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": false
+ },
+ {
+  "name": "named, recovery id 3",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpgr22hd3q",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, recovery id 3",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqecr3frn0h",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": false
+ },
+ {
+  "name": "named, recovery id 4",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpgytnqas9",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, recovery id 4",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqecyss5rwj",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": false
+ },
+ {
+  "name": "named, recovery id 5",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jqnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnj9qrsgqvnjhk5xelvj7gc22n8ga9cpfwlqhx6gstnnh9h4hs7689338uamr3xs5gz9huvxx3l6rwuaz462fud5epzmh20k0rwvh3glg0zxjjpg9k95gdh",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": true
+ },
+ {
+  "name": "unnamed, recovery id 5",
+  "invoice": "lnbc20m1pj48ugqpp5yccq6eudmsfdm42d75rus80kfu6n7dg0mj7susrhdwmjhj4frhkssp5gjxx7h66jcf8maxanm02v3mqphaek93kag3zgusraqn0mgu9ggxqdqvvdexzen5v4jq9qrsgqglzdpvw9aqy26l0j3urp88juz8hg3mzdh8ka6x6jlvzsk8ws0rdk3mdjrv0sz7j6vf4cvwen8sjf2upgwws5j06jxgcnrxce74mnqec9dxqknq",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "lnd_accepts": false
+ }
+]

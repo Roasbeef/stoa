@@ -1,0 +1,1732 @@
+[
+ {
+  "name": "mainnet amount 0",
+  "invoice": "lnbc1pj48ugqpp5pguncvgh4zjvfxmqp7zwtw95gslw3esxsqdrzndxtdhnhp4g70rqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5pv9ggansmuv43ltvs4gn2cj83vzpzfcg76ps5j4u5kedvk8dnavq9qrsgqzhk9c9sz4gqla36v4xczkpjeguy6ry6mzttcm9y203jylygdc6ykk52qr2yr9j88dtuajd88dnxygfrynfnfdms3hkgmuyvp9mt92qcpv3xd7u",
+  "network": "mainnet",
+  "msat": "",
+  "timestamp": 1700000000,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "0a393c3117a8a4c49b600f84e5b8b4443ee8e606801a314da65b6f3b86a8f3c6",
+  "payment_secret": "0b0a847670df1958fd6c85513562478b04112708f6830a4abca5b2d658ed9f58",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 1",
+  "invoice": "lnbc10p1pj48ugppp544jmwzlat5l3j9cqeprsardq5fk8869yl7dlaunp8386zhv79cssdq2v9kk7atwwscqpjxqrrsssp538x9lgxzcc4yl2yy6j9e0dymvrylyqevawzydn8znm38ztvhx2sq9qrsgqea85c7wfpa05f7yseahd0hrnnacu2cvk6ene87y789d4zan7ec9pn0g6kyja33qmgtxwgr667gp6ta4wfharj99mlv56mzn7elv5n8sp9f4j9x",
+  "network": "mainnet",
+  "msat": "1",
+  "timestamp": 1700000001,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "ad65b70bfd5d3f191700c8470e8da0a26c73e8a4ff9bfef2613c4fa15d9e2e21",
+  "payment_secret": "89cc5fa0c2c62a4fa884d48b97b49b60c9f2032ceb8446cce29ee2712d9732a0",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 10",
+  "invoice": "lnbc100p1pj48ugzpp5s6nnvrhqu3dqcjdxs645w87jux86ryvm8vw7c3a44uq6p5fhatdsdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5nfch7zc9mqfkunxkg2u3dhuh9l4kfca7dqv0w37je67sylejtzms9qrsgqcmxtce4s5s4axn93e5zpts893s4wyh6jfzd9e40gsgdyd75r7c6xfhhnhufa55f52d2c0pw4x3fprsm6h93pxr4p5w5tdnlgqzkg54gqxdgjx8",
+  "network": "mainnet",
+  "msat": "10",
+  "timestamp": 1700000002,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "86a7360ee0e45a0c49a686ab471fd2e18fa1919b3b1dec47b5af01a0d137eadb",
+  "payment_secret": "9a717f0b05d8136e4cd642b916df972feb64e3be6818f747d2cebd027f3258b7",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 100",
+  "invoice": "lnbc1n1pj48ugrpp52e7hf8pn02zr6tnf9kx9agympfanjrtqwkcq9qe6dcpgaujqcluqdq2v9kk7atwwscqpjxqrrsssp5rhsd0fngk4elhuqkwcl7juulc00djge47myej5glc7kd2eplqavs9qrsgq7sunhl8sahyle78s09593kghkcwghx92yfmykr8mrzr54506s7fycq79nu2fyfszvedq70zjtwu3tql0p2xuasp5dvas3at72s2la2sqemtg78",
+  "network": "mainnet",
+  "msat": "100",
+  "timestamp": 1700000003,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "567d749c337a843d2e692d8c5ea09b0a7b390d6075b002833a6e028ef240c7f8",
+  "payment_secret": "1de0d7a668b573fbf016763fe9739fc3ded92335f6c999511fc7acd5643f0759",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 123",
+  "invoice": "lnbc1230p1pj48ugypp5a3vxs87mvfd7yk324znn87227dpg8735w5h7hns7vky9647w0gtqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5uejra6gzvmz2n8ydru5jhht82xx44zer0qa3pn5w7ekwcszsaaqs9qrsgqrr9xqt3099zzmsy7x6uv5lcnspc4nc9tkjgrg709qsx58x47wf3yf9hhhcv48fnnzagsn3tlquvpjhsl8r7qf6nvtuw0zttye5epzacq08srxs",
+  "network": "mainnet",
+  "msat": "123",
+  "timestamp": 1700000004,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "ec58681fdb625be25a2aa8a733f94af34283fa34752febce1e65885d57ce7a16",
+  "payment_secret": "e6643ee90266c4a99c8d1f292bdd67518d5a8b23783b10ce8ef66cec4050ef41",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 1000",
+  "invoice": "lnbc10n1pj48ug9pp56fl8v7404lh0a2eeysex03ltfdgqxl07ttz2dfucz2wne95zd8rqdq2v9kk7atwwscqpjxqrrsssp5a753u5j2a9v47fnt5azfarlmll9antus7m78fwy0w4qn48t6muws9qrsgqx8neg2r2s969gpv8d68q250weuzuj6l96k6pk8rwmywzuzhsq4q3y92c5ny8y8q8ckk95nj2xpk4xqzy6phve6kmhjwmv05zstfjtrgqswwmvl",
+  "network": "mainnet",
+  "msat": "1000",
+  "timestamp": 1700000005,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "d27e767aafafeefeab39243267c7eb4b50037dfe5ac4a6a798129d3c968269c6",
+  "payment_secret": "efa91e524ae9595f266ba7449e8ffbffcbd9af90f6fc74b88f75413a9d7adf1d",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 100000",
+  "invoice": "lnbc1u1pj48ugxpp5sw2w7ccldz76wqat9v4sjdmgw7syt4xtv0typlz0d0q9pe3h9z3sdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp55pqwkuhea88vkwgdwcnhzcpxdpwvxr0gpuj39f3a8fjtf9l0ky8s9qrsgq82axt365zdmvzvhcs7w9agrzlaphvc5el2wv7e74x0vt5pdx8u6smh8zm76k24p7yz4gzjzt0amx9l7wzp6k34rhnm88ufk330au40gp9za6v5",
+  "network": "mainnet",
+  "msat": "100000",
+  "timestamp": 1700000006,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "8394ef631f68bda703ab2b2b09376877a045d4cb63d640fc4f6bc050e63728a3",
+  "payment_secret": "a040eb72f9e9cecb390d7627716026685cc30de80f2512a63d3a64b497efb10f",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 100000000",
+  "invoice": "lnbc1m1pj48ug8pp56ggv5rdz44x7njlqv852vzul0swdhq6qjrqhw4mdp8xryu79ye0sdq2v9kk7atwwscqpjxqrrsssp5t3femnmrpx2nwl0qataadfsntfj9klqtkp7j40h0w67wh527ly8s9qrsgqz3ky28mvatc9kygdc8kursx8py66sj9pk7edm53du3msdq5we65jmljpg92y6jaq35ed2fjy77zt8cuaesr7xa8ff2ggdyfl674862gp87purh",
+  "network": "mainnet",
+  "msat": "100000000",
+  "timestamp": 1700000007,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "d210ca0da2ad4de9cbe061e8a60b9f7c1cdb834090c177576d09cc3273c5265f",
+  "payment_secret": "5c539dcf630995377de0eafbd6a6135a645b7c0bb07d2abeef76bcebd15ef90f",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 250000000",
+  "invoice": "lnbc2500u1pj48uggpp5cd6xdm8mq6mp9tnhagucf4v9hf6aleqn7pupd0efgf7z5y3wu0gqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5ww360w5csw0v9x3m3wvgwlj46efmc2zdyj38tshhe3u425wzgmuq9qrsgqk7thtd8q3k2gfsypmqae7qa3ed2qy6kajtq9pyh8kyesxjwfz27597hnmej2melx09zyjnlu2s3hshmchm5dv6h64ge4fl6z0t5l36sqpyt47v",
+  "network": "mainnet",
+  "msat": "250000000",
+  "timestamp": 1700000008,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "c37466ecfb06b612ae77ea3984d585ba75dfe413f07816bf29427c2a122ee3d0",
+  "payment_secret": "73a3a7ba98839ec29a3b8b98877e55d653bc284d24a275c2f7cc795551c246f8",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 100000000000",
+  "invoice": "lnbc11pj48ugfpp5lfhw69pt67e3m20uetzw3vgswlw477j2gtsr9hdy32m6fk90gtqqdq2v9kk7atwwscqpjxqrrsssp5esjys0hwkkdxfpwe0vre9d459xsjxlqca3fvvflp8vc8ghual6js9qrsgq3dmvate70lg95pzvt4ld4ylkl4a4n8l0wqkvppp4y2h8uk04zmj3ghqkc0kdg3lujpxxwdrjctwqh0jv8pu9stcefx0nat2uqdx332cqkr2mel",
+  "network": "mainnet",
+  "msat": "100000000000",
+  "timestamp": 1700000009,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "fa6eed142bd7b31da9fccac4e8b11077dd5f7a4a42e032dda48ab7a4d8af42c0",
+  "payment_secret": "cc24483eeeb59a6485d97b0792b6b429a1237c18ec52c627e13b30745f9dfea5",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 967878534",
+  "invoice": "lnbc9678785340p1pj48ug2pp55atzlv73lwhmtxkrzt4fzkpzfq5krvyfr42pxw6nqga04v27ejvqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp50hv3zm586f22pss28kgg55mp08sjkuuzt6ppeqm625vhrq864s5q9qrsgqhzlgvnrygsywjkrnhd03hrfvccklv95vrp69fnt7nsk2eter73xkjna06ewczmdhxumknjxvref2gzwuleklvmhaksv7u3u5mz370nsq8rtcx0",
+  "network": "mainnet",
+  "msat": "967878534",
+  "timestamp": 1700000010,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "a7562fb3d1fbafb59ac312ea915822482961b0891d54133b53023afab15ecc98",
+  "payment_secret": "7dd9116e87d254a0c20a3d908a536179e12b73825e821c837a55197180faac28",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "mainnet amount 2100000000000000000",
+  "invoice": "lnbc210000001pj48ugtpp5c9scg2saq3t7yhphakkgvakv9a5l8alwrj5k20p2qz3gtjn4mu7sdq2v9kk7atwwscqpjxqrrsssp5dn3gmjkv208qgrca0ceefwj4ls9llfz5zuza0sn85hdnqmluxvqq9qrsgq7mvgduvx7g82u6gmmgj9xd9n4rrwvv2yfgt3un6u7ywpxzv2m3wskf3khpr7jd46anh3y2cvzdnrz7y6pvv4zgwzjns6069knt7yh3gqd6m864",
+  "network": "mainnet",
+  "msat": "2100000000000000000",
+  "timestamp": 1700000011,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "c161842a1d0457e25c37edac8676cc2f69f3f7ee1ca9653c2a00a285ca75df3d",
+  "payment_secret": "6ce28dcacc53ce040f1d7e3394ba55fc0bffa4541705d7c267a5db306ffc3300",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 0",
+  "invoice": "lntb1pj48ugqpp5nzla37784f3chf3fhpfsam2ljp3n78juhxhw6d60x6dtvng8q09sdq2v9kk7atwwscqpjxqrrsssp5s2s44ett5nza7l85wsfjnkrz5d6pzkcln0md4cypq06l7kqmpc4s9qrsgq34jm4vs8pp8h5ndtsmg79cxp2px87wzy57ey3yaekyq5rvcsywa8cxj5vm8ldnhwz8t6j7fzzsml7hu0merdk2td7q7f8lxsxtc00qgqj7zyze",
+  "network": "testnet",
+  "msat": "",
+  "timestamp": 1700000000,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "98bfd8fbc7aa638ba629b8530eed5f90633f1e5cb9aeed374f369ab64d0703cb",
+  "payment_secret": "82a15ae56ba4c5df7cf4741329d862a374115b1f9bf6dae08103f5ff581b0e2b",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 1",
+  "invoice": "lntb10p1pj48ugppp5vsvnczgvse333dkyd7whhn4lanameky7gds70l07fgwglxcg8shsdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5fg0m4rquu0malpz2m9cpt70ujyqu7dr58p2s93j0pspu35nfguns9qrsgql7ehnchv5uvxs6ntnv9252mn7afx06569cf5hf6p73hd7t5gqqtkhr2sgtpxnyrrep7jtrujq0l90c04z65whnmht3nzws039ajnl6cpf3jrhr",
+  "network": "testnet",
+  "msat": "1",
+  "timestamp": 1700000001,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "64193c090c866318b6c46f9d7bcebfecfbbcd89e4361e7fdfe4a1c8f9b083c2f",
+  "payment_secret": "4a1fba8c1ce3f7df844ad97015f9fc9101cf3474385502c64f0c03c8d2694727",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 10",
+  "invoice": "lntb100p1pj48ugzpp55tmy5fjhmdz4mpfuc66kqstfaaqge0sehfwkygpr786fwpjz6stqdq2v9kk7atwwscqpjxqrrsssp529wn4v427kja5mg8fplfrgwng7q80vvuwgupe8hkz0pnw8x3xzsq9qrsgq7yse7f7ser0jcljdwfylux74pu88e0w35pkzsq959etktdj2ejkz0wdtjpf2u3sep4ztrqtn0z7guvadrrzs0masc2tyt729z4v4p9gpsl3hzw",
+  "network": "testnet",
+  "msat": "10",
+  "timestamp": 1700000002,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "a2f64a2657db455d853cc6b5604169ef408cbe19ba5d622023f1f4970642d416",
+  "payment_secret": "515d3ab2aaf5a5da6d07487e91a1d3478077b19c72381c9ef613c3371cd130a0",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 100",
+  "invoice": "lntb1n1pj48ugrpp5tl53hv3td0kn0semx5uwmtdnpzq48gzmxlky79f3nja54gjde85qdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp56m09w3ma2s6s6qx29pnpmet2kqhfpc52q5h4k3d3c4zr8yswpkws9qrsgqxwm2mlyt9w03f409ydx7hkeq36vgp4360j346mfgyaa22q65lsj8qjklrg9juv64ram24l8w37xna6lqhsuwp3kg604f94hpwee7g2sqhdf2m3",
+  "network": "testnet",
+  "msat": "100",
+  "timestamp": 1700000003,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "5fe91bb22b6bed37c33b3538edadb3088153a05b37ec4f15319cbb4aa24dc9e8",
+  "payment_secret": "d6de57477d54350d00ca28661de56ab02e90e28a052f5b45b1c54433920e0d9d",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 123",
+  "invoice": "lntb1230p1pj48ugypp5ds4nkqt6wayxcuscl53xh9p7700c2c9ngffaxchlhkjydwm3g3pqdq2v9kk7atwwscqpjxqrrsssp5ly03e32k0rg35qjcmpd3jq07y0vftjmn9nzyxke9lp39mfeq082q9qrsgq6yj05xjvr5crn8g7ulwapppal5vc09vhklevu4wxn8ek79pmfj456fx5zv8vzj6las4jme2qkcnld5ts6aua2c45v2ajqc9ztra2ghsqhkk4w9",
+  "network": "testnet",
+  "msat": "123",
+  "timestamp": 1700000004,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "6c2b3b017a77486c7218fd226b943ef3df8560b34253d362ffbda446bb714442",
+  "payment_secret": "f91f1cc55678d11a0258d85b1901fe23d895cb732cc4435b25f8625da72079d4",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 1000",
+  "invoice": "lntb10n1pj48ug9pp5cs8vqm4zr3c2zwrqdlz6mc0veea750rjfneq026shwc5m8leq3tsdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5y7yf9h7kwtdk2s5wlyrr9en2g4l6rdwfspc30hdeq0d3s263d77s9qrsgq5kvvuzhkxv66v9kypcrv9d36vu2x8hf73h8zxk4h6g86zlc84nh93ff4u62usl7d2w2kq2hqlpzaygqlmtlcdjagxprqa7h9kj3cklsqa9qfln",
+  "network": "testnet",
+  "msat": "1000",
+  "timestamp": 1700000005,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "c40ec06ea21c70a138606fc5ade1ecce7bea3c724cf207ab50bbb14d9ff90457",
+  "payment_secret": "278892dfd672db65428ef90632e66a457fa1b5c9807117ddb903db182b516fbd",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 100000",
+  "invoice": "lntb1u1pj48ugxpp5r4ffpx2yv7t77yzmyu7yp2f7w9amejka3vsk6qe8ug6evmas3desdq2v9kk7atwwscqpjxqrrsssp5nts6jv82hs72nvcdrgltfju0m23qj75xy4kslpsfelsc4tplzm5q9qrsgqvpf5r72m6d8vxuwf4k6aa3jh99v64yh6m08hdctl2q6fwgxxav4hhx08eplvh6k322rhamj940wfycaypax0gczzz8n8pkwvgqp42xqqvus9lg",
+  "network": "testnet",
+  "msat": "100000",
+  "timestamp": 1700000006,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "1d529099446797ef105b273c40a93e717bbccadd8b216d0327e235966fb08b73",
+  "payment_secret": "9ae1a930eabc3ca9b30d1a3eb4cb8fdaa2097a86256d0f8609cfe18aac3f16e8",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 100000000",
+  "invoice": "lntb1m1pj48ug8pp5zyev3d9ft57vr0u76je5e0ppyswae0ehkm5n8atnfygkcaug8yeqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp52ptke6a2603t3z2k85czl0zar2xc8e4eqkj9hvnv6lclad4xhnds9qrsgq6umkqnu765zyx2gp8eqzdep6mjpf4a5ym4haddt9rs76m427qn8kfpvltdeyarzn45tufuu8pjt9tqu2vd5tnd73lrjasskmwe3ph5qqlvdu0y",
+  "network": "testnet",
+  "msat": "100000000",
+  "timestamp": 1700000007,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "1132c8b4a95d3cc1bf9ed4b34cbc21241ddcbf37b6e933f57349116c77883932",
+  "payment_secret": "50576cebaad3e2b889563d302fbc5d1a8d83e6b905a45bb26cd7f1feb6a6bcdb",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 250000000",
+  "invoice": "lntb2500u1pj48uggpp5w33w5avdgnt9de5juk6guxrpver8cy7mq6l77d5q0svmnatepsgqdq2v9kk7atwwscqpjxqrrsssp5vcpp50jesk9lazglrkurl9qq52wa9wqqwesr444ekuxs5d7yy0wq9qrsgquufnw09rr2gqp4fry97afc0vjeegzn7apmpt03dfwr87crt0x6qntugd8zktx8hp2h74rxt676udns8f20l86ztkygeexvktsmv8fcgqr2r6kd",
+  "network": "testnet",
+  "msat": "250000000",
+  "timestamp": 1700000008,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "7462ea758d44d656e692e5b48e186166467c13db06bfef36807c19b9f5790c10",
+  "payment_secret": "66021a3e59858bfe891f1db83f9400a29dd2b80076603ad6b9b70d0a37c423dc",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 100000000000",
+  "invoice": "lntb11pj48ugfpp5nv8cagtz6w8mh9k5qe6fg230rhpj6del3fsplt37qltju6c923gqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp50r0ps63xaw6ez8a54dqcyhq8l8x3lcy67uazqgwrycdwzr9vv7uq9qrsgqktau4se3yydude8qp04cm94rdflafy4hjget7fzqsvwq66e3tezqrmhpu46tvh7wug37t6p7ac8wk26mezjymtlcw02uzky562ua6wcqq0pzrp",
+  "network": "testnet",
+  "msat": "100000000000",
+  "timestamp": 1700000009,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "9b0f8ea162d38fbb96d40674942a2f1dc32d373f8a601fae3e07d72e6b055450",
+  "payment_secret": "78de186a26ebb5911fb4ab41825c07f9cd1fe09af73a2021c3261ae10cac67b8",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 967878534",
+  "invoice": "lntb9678785340p1pj48ug2pp5fpzpu7t5q66ttv2yhtqm4f0vj6g3u8ezeuwtre33sernc52s7z2sdq2v9kk7atwwscqpjxqrrsssp52p9448jp6szgfw8a4etdgpsm4mnq47gs2ng04mmar6etlhzf8euq9qrsgqdq7v4hq79ysf8cawe4zrj6ewautgm96utwmaem6uk4tmc3m4r2rk8250dd0efpp4fwhchdqw9yn4mkg9tcug6x7sg2utfjgjcmv96lgpv9y3zx",
+  "network": "testnet",
+  "msat": "967878534",
+  "timestamp": 1700000010,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "48441e797406b4b5b144bac1baa5ec96911e1f22cf1cb1e63186473c5150f095",
+  "payment_secret": "504b5a9e41d40484b8fdae56d4061baee60af91054d0faef7d1eb2bfdc493e78",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "testnet amount 2100000000000000000",
+  "invoice": "lntb210000001pj48ugtpp55r976n00akdwd49c2hvsn7krvm5awka435wuwcnrahyzzarku6dqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp58s5q9vv93u7mj3tpxzm9dchsz8f5nyz8ftw7x0hn9h0675eytvgs9qrsgqg5ntwtxkuwe3jxmuj8dypu0p2634vzwvj3kkpvf2yvze5m8u9vty97cwenckjk8r0v4mre357erv8yrqlx9ry3q2n8pukpw9td0368gqsyzt60",
+  "network": "testnet",
+  "msat": "2100000000000000000",
+  "timestamp": 1700000011,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "a0cbed4defed9ae6d4b855d909fac366e9d75bb58d1dc76263edc8217476e69a",
+  "payment_secret": "3c2802b1858f3db9456130b656e2f011d34990474adde33ef32ddfaf53245b11",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 0",
+  "invoice": "lntbs1pj48ugqpp5wk3uuuplvquzy5h3r2ds5q6gc2stucsvxwlsqqt4j5dx83uykg0sdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5t4g3wc3sc4d2h24lyak2u0ser35tfkutyju2hhju8djuwz09932q9qrsgq2hk2ssyd3366h7nkx4rn7mj760kryeq2n2gvwec4jxwgaj246h5pc0gemx5tvzgflqutr8gsxxpmrv4mj7aaf9d6azrthmk2t625mcspyaq2h2",
+  "network": "signet",
+  "msat": "",
+  "timestamp": 1700000000,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "75a3ce703f60382252f11a9b0a0348c2a0be620c33bf000175951a63c784b21f",
+  "payment_secret": "5d51176230c55aabaabf276cae3e191c68b4db8b24b8abde5c3b65c709e52c54",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 1",
+  "invoice": "lntbs10p1pj48ugppp5745929gadtu6vjcqlz97gm6pnvzw99c2j9fs7r9wt0j3c2lgydkqdq2v9kk7atwwscqpjxqrrsssp5snjn5wkgfwa3q2mk0el73km4s9gnf57sq5dyeswrax9ax9nvmruq9qrsgqnz0nrmg0zc2n2lhr5979jwrwycvk2lwz8wy2anxhceyclvfykq95ku9ppqrj973ywgt4f3g2kdr8gdllvrpwwus4ehquaxhxe3u4mhqqaf3036",
+  "network": "signet",
+  "msat": "1",
+  "timestamp": 1700000001,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "f56855151d6af9a64b00f88be46f419b04e2970a91530f0cae5be51c2be8236c",
+  "payment_secret": "84e53a3ac84bbb102b767e7fe8db75815134d3d0051a4cc1c3e98bd3166cd8f8",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 10",
+  "invoice": "lntbs100p1pj48ugzpp5rt9tdrnq00cznvtq5ym4rmsvspznkgf2tunhtguaxhjat9dt3jlqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5huwemn45dghgpfrjj37dgsmz5y2eapjwhgn0e38wtltr7sctzrzq9qrsgqc8cylwkd4zdpzuspm8fgwn8ew7veeyaem75ry0vk52wuphclxne8wrxxgme2xfcysupxhtgva0wrmhc2pkdmxr9dcd30clcy5sdudtqqhl6xlm",
+  "network": "signet",
+  "msat": "10",
+  "timestamp": 1700000002,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "1acab68e607bf029b160a13751ee0c80453b212a5f2775a39d35e5d595ab8cbe",
+  "payment_secret": "bf1d9dceb46a2e80a472947cd44362a1159e864eba26fcc4ee5fd63f430b10c4",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 100",
+  "invoice": "lntbs1n1pj48ugrpp5ehcth4cmhadx5kuped64y03g4zdgqsks7amvytg4p24aq5jgd2tqdq2v9kk7atwwscqpjxqrrsssp5cu9kqsy2rgnuvsku8ju4g8aujlf88x6yxue0hkyh70jghfqucysq9qrsgqejah2u46gjjy7hz9uk8dwm9clzexqqy0kdlulrdpn80m4ygfgnwnnjyllgp6jdrtvmtd4624634qxkq4n5ptlmtww4d0tvaqtu74j2sp0788mg",
+  "network": "signet",
+  "msat": "100",
+  "timestamp": 1700000003,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "cdf0bbd71bbf5a6a5b81cb75523e28a89a8042d0f776c22d150aabd052486a96",
+  "payment_secret": "c70b60408a1a27c642dc3cb9541fbc97d2739b443732fbd897f3e48ba41cc120",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 123",
+  "invoice": "lntbs1230p1pj48ugypp5ucxjjk4v6vuqwg5qs47vtfckqxyqt5xyn3vpejpj49h8pdwyfngqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp52rreh4eelhrfnfaz8lth7u46z3tm7h89c05nrqvgspvce48kwkdq9qrsgqllafcww7galejclp4wtcytmm393vjkr3p8l3u69xd49vfcwq50dyedn2ylt5alc50mfcdc4yp7ejqkrml3mavf2qfzk6awzudxvnsasqh20ezu",
+  "network": "signet",
+  "msat": "123",
+  "timestamp": 1700000004,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "e60d295aacd338072280857cc5a716018805d0c49c581cc832a96e70b5c44cd0",
+  "payment_secret": "50c79bd739fdc699a7a23fd77f72ba1457bf5ce5c3e931818880598cd4f6759a",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 1000",
+  "invoice": "lntbs10n1pj48ug9pp5akmkwlzndstysry24tfd4tgk8aaar4yz4v9q8yupphzt35zepnjsdq2v9kk7atwwscqpjxqrrsssp533mgezq9mqnvkvmrgmznkav3hlet2yu2qty52df7j8mzk6zpw3vq9qrsgqaxhf7fujzqcuycqh00p8c2euqytmnpaqjhhl8a7zj5xu0t264zeq0haxnvx9eg8ykd4eq548lvp0q3uyuawyptj3fdmknhnkwac76hsp82t238",
+  "network": "signet",
+  "msat": "1000",
+  "timestamp": 1700000005,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "edb7677c536c16480c8aaad2daad163f7bd1d482ab0a0393810dc4b8d0590ce5",
+  "payment_secret": "8c768c8805d826cb336346c53b7591bff2b5138a02c945353e91f62b68417458",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 100000",
+  "invoice": "lntbs1u1pj48ugxpp5f9ehkwmyye6mj99eeamlgyz2yl59h7vehmay575nn6cqjjnmn6pqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5vnml952ad9vyagsxsmnksg2tmjv99eyrz9ge9ng6xl4pk5j7822s9qrsgq4c4u7ajtfen6we28j8l9f78flztm6v5c9t936ld8a09hfu0g6xljayjrxy26dead2kju8pndr4sha4ua53yw886gfadq8r79nfsehscpfdmhk2",
+  "network": "signet",
+  "msat": "100000",
+  "timestamp": 1700000006,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "49737b3b642675b914b9cf77f4104a27e85bf999befa4a7a939eb0094a7b9e82",
+  "payment_secret": "64f7f2d15d69584ea20686e768214bdc9852e483115192cd1a37ea1b525e3a95",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 100000000",
+  "invoice": "lntbs1m1pj48ug8pp5h3azm8eg8j3pdj4nft66xqz7cct7ts3kn78776mfrakx9vj3xy5sdq2v9kk7atwwscqpjxqrrsssp5jh89kt2kagnkxye320v3wj6um93qm76490506n84uhykr9h4qdfq9qrsgq85x5xvq7y2ntw0qc7nmyx529m84r3564fely4r5y5zknu6f8qkfs6ttr4flgx6cv3vl3mtjhmqgsrws6vrp7wt5neq44hflxlvg7pgqpraz892",
+  "network": "signet",
+  "msat": "100000000",
+  "timestamp": 1700000007,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "bc7a2d9f283ca216cab34af5a3005ec617e5c2369f8fef6b691f6c62b2513129",
+  "payment_secret": "95ce5b2d56ea2763133153d9174b5cd9620dfb552be8fd4cf5e5c96196f50352",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 250000000",
+  "invoice": "lntbs2500u1pj48uggpp5fy6n8zs0vc6884z2rtllsscvmez2drs4vxrd0p3dmjaptg06kneqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp55a47htekj5etrwzxk9q5fmqmgvfxw4guq3sxctamzmdjuek3qwys9qrsgqp5hk4unqenv8emmhypfq4mczvs6pqs5rvv7cxa3t9ykj0tqcv8qqtjkh8lz6p8xx7pf60wxa5gtyxkn53d5ld5cv936mqt6jkvhvpxcpg9hawj",
+  "network": "signet",
+  "msat": "250000000",
+  "timestamp": 1700000008,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "4935338a0f663473d44a1afff8430cde44a68e156186d7862ddcba15a1fab4f2",
+  "payment_secret": "a76bebaf369532b1b846b14144ec1b431267551c04606c2fbb16db2e66d10389",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 100000000000",
+  "invoice": "lntbs11pj48ugfpp5hy8qez5p4j8rpx82xqtgx06kwx63z9dfpgfqj5l5rxdyqldp6qdqdq2v9kk7atwwscqpjxqrrsssp59gv3qyrmszxv0fk2j8m6d6nx7lfzdygxslnrds4aj9yx0ma4cvns9qrsgq8elq3z232sssudv859s0uuut3lsl93fd2hmrxx7x59nhcclzwgrh22pt6lnny0ug2lnjdvlplyrr2yzx9k7akhvsce9t5mpdecdzyqcpx3gml7",
+  "network": "signet",
+  "msat": "100000000000",
+  "timestamp": 1700000009,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "b90e0c8a81ac8e3098ea3016833f5671b51115a90a120953f4199a407da1d01a",
+  "payment_secret": "2a1910107b808cc7a6ca91f7a6ea66f7d226910687e636c2bd914867efb5c327",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 967878534",
+  "invoice": "lntbs9678785340p1pj48ug2pp5h7yw0fwccuarvln59c3l6yuz2828d52cglmqewcs52ze4nhvptqsdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5klf8luygwluhz6gw4sqky3m7nxy5k6xxthmmnch2u5xs6rk3ugzq9qrsgqvkrqgyzu3emter4g9a0083ld6lgctxwlphzqs58qaryn85c7dvczyj0grjl5afn4u3tx5gjsvhqhk25h8579g4dch0vm06g658jmvcgqqpww0r",
+  "network": "signet",
+  "msat": "967878534",
+  "timestamp": 1700000010,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "bf88e7a5d8c73a367e742e23fd138251d476d15847f60cbb10a2859aceec0ac1",
+  "payment_secret": "b7d27ff08877f971690eac0162477e99894b68c65df7b9e2eae50d0d0ed1e204",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "signet amount 2100000000000000000",
+  "invoice": "lntbs210000001pj48ugtpp5wzqh2wf07crvxh45kyac36htkz7j3tlgasvnhha62amq97fpk2ksdq2v9kk7atwwscqpjxqrrsssp5lns4xr4rwc94de9nwqkyqcgz9uw23x2kf4z0260utppxcsc6jqcq9qrsgqura3760wjmslc08rzkz5vhf4yj89wg563jldpuhjxzvmjl0kllap947fyuty3ptzvuh3jyx3etpwjkdtxvlquxdn4h8l4a3rahsgy5qqqtlmu2",
+  "network": "signet",
+  "msat": "2100000000000000000",
+  "timestamp": 1700000011,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "708175392ff606c35eb4b13b88eaebb0bd28afe8ec193bdfba577602f921b2ad",
+  "payment_secret": "fce1530ea3760b56e4b3702c4061022f1ca899564d44f569fc58426c431a9030",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 0",
+  "invoice": "lnbcrt1pj48ugqpp5am8l0scxxev6xdkavu4zpny7qwtynmsnzhz9tgtav9kuf9y9ceaqdq2v9kk7atwwscqpjxqrrsssp5ahz7ldk79qgxkjk9lkrj4e7jjheeq0regc9dpqumr6ankqp4rvyq9qrsgqe82rtcrdtgtd4umna0n2a9ryth9km0cqm0vdhcdst4dxun0htqaqtfu9taa6k3rj5qvdvtmd7492ugpc0m0qey6gp904udmm3ctxflgphzpyje",
+  "network": "regtest",
+  "msat": "",
+  "timestamp": 1700000000,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "eecff7c3063659a336dd672a20cc9e039649ee1315c455a17d616dc49485c67a",
+  "payment_secret": "edc5efb6de28106b4ac5fd872ae7d295f3903c79460ad0839b1ebb3b00351b08",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 1",
+  "invoice": "lnbcrt10p1pj48ugppp57rsnw0heer5k35xvveevsnp6u4vegzup2ad5shn9sh76yrlgra6sdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp527nyzduffc67suuzqx2546x2s49gr4jqq2f2s5nw4d7h3gktakus9qrsgqnqeekntducz89y2wyenu6gr44ypu640ctxy4jvsna5ywyz7tgsu4mejhzy6ve02092qme5an06d04vszuahcy4qls85s3ljvsdcnaugq5atxem",
+  "network": "regtest",
+  "msat": "1",
+  "timestamp": 1700000001,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "f0e1373ef9c8e968d0cc6672c84c3ae559940b81575b485e6585fda20fe81f75",
+  "payment_secret": "57a64137894e35e8738201954ae8ca854a81d6400292a8526eab7d78a2cbedb9",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 10",
+  "invoice": "lnbcrt100p1pj48ugzpp5wfq4p4cn2a2endt7duzsrjuz8rzvrvcwcy7glegz2ppgc0keqptsdq2v9kk7atwwscqpjxqrrsssp5tgdvleya30a99du96apjt8nft8wnk4p5yjyadu9yvdy2ps35rraq9qrsgqklqad30sua27ew29h5kkt7vqd5kl0apgvzlqexwtv5psnh87zf5j2hkj5smdz2ytq2ey53da4l87u2n544kk5eu4l2y7cx3h0elxn9cp96vfz8",
+  "network": "regtest",
+  "msat": "10",
+  "timestamp": 1700000002,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "724150d713575599b57e6f0501cb8238c4c1b30ec13c8fe50250428c3ed90057",
+  "payment_secret": "5a1acfe49d8bfa52b785d743259e6959dd3b54342489d6f0a46348a0c23418fa",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 100",
+  "invoice": "lnbcrt1n1pj48ugrpp5s7m3mmwm9qnr9v4r6yq8jfqkz6e852t3p76j8t7tcvmf6wreyq0qdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5sjhy3htg0rre2jga9ngj6vmgjyr9zuz5rsjnp2pg38e42uwqvnnq9qrsgql4d8k3erd3d9kxycwdmkkkgpc8p4qnk74kqd4uk3rttwstps98c89aur72l7u5ajqc0e0xrpy9te7fsagj0dysr8rda3l2pkf76tq3cp9wgdhx",
+  "network": "regtest",
+  "msat": "100",
+  "timestamp": 1700000003,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "87b71deddb282632b2a3d10079241616b27a29710fb523afcbc3369d3879201e",
+  "payment_secret": "84ae48dd6878c795491d2cd12d336891065170541c2530a82889f35571c064e6",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 123",
+  "invoice": "lnbcrt1230p1pj48ugypp5nl04hsfk08ee8242evgs0w5ah3hgq92e63xr9tkv90mwvj0j2e0sdq2v9kk7atwwscqpjxqrrsssp5m0yh7djsqx68hrwhcgqarysfq9dc3kd2hnmg3nnlzqww7npsrshq9qrsgqymdxucy9ca6phqj4nkrcpvhm24wqdxgurvrvlrfe76lt8mh0cmfjfzdvuug2azhqzcywa5vuvmjaxysc8jy2wswg3fsshrwgrfjvl4speq44pq",
+  "network": "regtest",
+  "msat": "123",
+  "timestamp": 1700000004,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "9fdf5bc13679f393aaaacb1107ba9dbc6e801559d44c32aecc2bf6e649f2565f",
+  "payment_secret": "dbc97f365001b47b8dd7c201d19209015b88d9aabcf688ce7f101cef4c301c2e",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 1000",
+  "invoice": "lnbcrt10n1pj48ug9pp5zmcwpmzqj0pa7z639kj27hccnz73uea7s268kzdevcqdd8wafd6sdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5kyehvm5g7v5uu5e39zv06tdze8jgrnseduhm4vkqrt6lvy6ysn4q9qrsgqsyedvm9f7mg23rwa2gtkccmvmt23plx6mnjc4ys0302tqtpperqjzhcm0nku96tyy3yq8eu6rfu8zqqxfam08z9tl07dr8czjuu82rcqrr2kpf",
+  "network": "regtest",
+  "msat": "1000",
+  "timestamp": 1700000005,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "16f0e0ec4093c3df0b512da4af5f1898bd1e67be82b47b09b96600d69ddd4b75",
+  "payment_secret": "b133766e88f329ce53312898fd2da2c9e481ce196f2fbab2c01af5f6134484ea",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 100000",
+  "invoice": "lnbcrt1u1pj48ugxpp5k48gqn9jwvk9chqzwf7yrwdcgp5rrvv9h3dp4ezstszxyvyfczusdq2v9kk7atwwscqpjxqrrsssp5ksn4f27yxajvaw6qslqs9fzfy83vxdq2lryxseewt06va08n58vq9qrsgqqwv3q2wt3ay8300p7urzj69grnk24h8l98faqe9hp7ewu4wn6jsx3y5mueldn02c3n3wgzlsx7xjsscgrk60w8qqgs5vmn95fqhf3dgqx9ujpt",
+  "network": "regtest",
+  "msat": "100000",
+  "timestamp": 1700000006,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "b54e804cb2732c5c5c02727c41b9b8406831b185bc5a1ae4505c04623089c0b9",
+  "payment_secret": "b42754abc43764cebb4087c102a44921e2c3340af8c868672e5bf4cebcf3a1d8",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 100000000",
+  "invoice": "lnbcrt1m1pj48ug8pp5ff3hl5v6wzefrnhxduszhgacr8n54yemf5ff4vnsfnsrnx9dhv2qdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5flunlrhtwwc8v5paut77hca8f2wfkmzpze9xxu670vv29uqhtu0s9qrsgqhxsc9cheu3ejesg380pmzwgq0dqznfyyu0hfn6e6up3tzv3spnls3yu8yrvjyzswkd8ejg4z040y7vdw8ay7ejk29nqlctwvd08rjmqp665kq6",
+  "network": "regtest",
+  "msat": "100000000",
+  "timestamp": 1700000007,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "4a637fd19a70b291cee66f202ba3b819e74a933b4d129ab2704ce03998adbb14",
+  "payment_secret": "4ff93f8eeb73b076503de2fdebe3a74a9c9b6c41164a63735e7b18a2f0175f1f",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 250000000",
+  "invoice": "lnbcrt2500u1pj48uggpp5l4qg4pmjefufh53lmz5h48d6gah7edzllj8n5y4exqk2hjkuz0pqdq2v9kk7atwwscqpjxqrrsssp52kd3ufy3jm992pce09qkv6wdjcd2qgaywqqrg09lnllea36ydx2q9qrsgq8arq2xkd3dsxmcvnksdft7f37ed68h265qrcw84km2fw9fvjuv3k309g3vdcv4p7dj7n0w8wswx59zpnmx2uz06t66wkufnxqq9u4kgqm5zzpq",
+  "network": "regtest",
+  "msat": "250000000",
+  "timestamp": 1700000008,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "fd408a8772ca789bd23fd8a97a9dba476fecb45ffc8f3a12b9302cabcadc13c2",
+  "payment_secret": "559b1e249196ca55071979416669cd961aa023a47000343cbf9fff9ec7446994",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 100000000000",
+  "invoice": "lnbcrt11pj48ugfpp53mhlk20nnz5axzd6uewv9gd2yq7fxwmp0wql68xlrxvcvt5asyzsdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5nxythe7xz4w39we7rhy6kve5ptnzqmc0s6xy2t7mzu89ugtp0jrs9qrsgqdsgwc6788q8kt773l4lmtnrq3a8nxfeqm38pw8lj25fgfa7mrcjnr6kw0qf3aldg6t3sfq7faakwfv5ucjm4hkggxuwtk6cu6653fggpkxg6fd",
+  "network": "regtest",
+  "msat": "100000000000",
+  "timestamp": 1700000009,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "8eeffb29f398a9d309bae65cc2a1aa203c933b617b81fd1cdf1999862e9d8105",
+  "payment_secret": "9988bbe7c6155d12bb3e1dc9ab33340ae6206f0f868c452fdb170e5e21617c87",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 967878534",
+  "invoice": "lnbcrt9678785340p1pj48ug2pp50hzyng3zckm9q8ml9nj5e486g2w54mqxaxm06r6c8dqn8h6z008qdq2v9kk7atwwscqpjxqrrsssp5t4wpeasxrddsuxsa48r46vtmfl5qm4xw6w0h6l43jm540zcsfq9s9qrsgq7gelu864zp4457rs7cuf9fyg6zc34ukxe29c82ffjdz9feahl3zxpvz2d8em2k3ymj2d745ltk5dkrlfa85tlk9yzp4slf4n8u58xagqf2vu9n",
+  "network": "regtest",
+  "msat": "967878534",
+  "timestamp": 1700000010,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "7dc449a222c5b6501f7f2ce54cd4fa429d4aec06e9b6fd0f583b4133df427bce",
+  "payment_secret": "5d5c1cf6061b5b0e1a1da9c75d317b4fe80dd4ced39f7d7eb196e9578b10480b",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "regtest amount 2100000000000000000",
+  "invoice": "lnbcrt210000001pj48ugtpp5tp03hwus45a5r8v6ypgffypcrhtcvc6rrkd6yjqkhahxufzh5czqdq2v9kk7atwwscqpjxqrrssnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp59zcckrymxne089q72massefmax9x7lectue9pk62xm3uvmvfc2hs9qrsgqm9ayeglxvz7pxlpjvvvq68trnn6k74jwydeeamlqpl84s3lqx5g97f6x7u59gcdat3n8zts7ps8pqgvtxg088ya95xs2n8n5nansfzqqyf22ca",
+  "network": "regtest",
+  "msat": "2100000000000000000",
+  "timestamp": 1700000011,
+  "expiry_seconds": 3600,
+  "final_cltv": 18,
+  "payment_hash": "585f1bbb90ad3b419d9a20509490381dd78663431d9ba24816bf6e6e2457a604",
+  "payment_secret": "28b18b0c9b34f2f3941e56fb08653be98a6f7f385f3250db4a36e3c66d89c2af",
+  "description": "amount",
+  "description_hash": "",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "every field, p2pkh, named true",
+  "invoice": "lnbc50u1lllllllpp5a9028cw7xls8rssk8p47shyegr45695xq6atnklazvxpw5f9t4ysdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfpp3n9g9jfe4hckffnacvjfm876qramxwccdrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77cnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5ruu3kn0sxyt5l42my3kjnljmxg0smd5wjz705ytty8v43l4rn7kq9q5sqqqqqqqqqgqqqqqysgq3p2yy55wmlpvs3xnpx0pc6v2f6c8jkp40zaxgusylpluyczuhf4qfrtz3we0njxw434rjgc6vqwvu42gjrv9zsz5xjkt37qp0earj8gpk6ec6f",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "e95ea3e1de37e071c216386be85c9940eb4d168606bab9dbfd130c1751255d49",
+  "payment_secret": "1f391b4df031174fd55b246d29fe5b321f0db68e90bcfa116b21d958fea39fac",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2pkh",
+    "hex": "9950592735be2c94cfb86493b3fb401f7667630d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2sh, named true",
+  "invoice": "lnbc50u1lllllllpp506pkv0tfqgx8w6ksq5xley50n320eanme4kvxgtnn95acghm5svsdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfppjn9g9jfe4hckffnacvjfm876qramxwccdrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77cnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5gdhpf50tzdsdf8ww5pyr6l08kec2ldz9r0c409k5gks8q039ddpq9q5sqqqqqqqqqgqqqqqysgq8t8cu9um2gwcg6cy6pwua50e0rsh773fh50pmz4g78gwmernzn3ysj9mv9guffdzq75kem6awpspmj5pua9qxzf0h97qfu3kvxt7r5sqauedx3",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "7e83663d69020c776ad0050dfc928f9c54fcf67bcd6cc321739969dc22fba419",
+  "payment_secret": "436e14d1eb1360d49dcea0483d7de7b670afb4451bf15796d445a0703e256b42",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2sh",
+    "hex": "9950592735be2c94cfb86493b3fb401f7667630d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2wpkh, named true",
+  "invoice": "lnbc50u1lllllllpp59czu7q6q7qemehjsxhx6e8k5gqngep7gynq53ww7kkhqlrv7nczsdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfppqn9g9jfe4hckffnacvjfm876qramxwccdrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77cnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5rxxwzajx60ey8ncue3q6k88pr0de5tu3wrd0nxstwgzra2vvzz9q9q5sqqqqqqqqqgqqqqqysgq2v3942e7erkfsmj67fzr5a6pwggfp85gfnj66jw65ze7tl63awdkjura6es8v0q9sxj45duwpce6t32ugw6h44j08ru362syujks2wgpx8aztw",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "2e05cf0340f033bcde5035cdac9ed440268c87c824c148b9deb5ae0f8d9e9e05",
+  "payment_secret": "198ce17646d3f243cf1ccc41ab1ce11bdb9a2f9170daf99a0b72043ea98c108a",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2wpkh",
+    "hex": "9950592735be2c94cfb86493b3fb401f7667630d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2wsh, named true",
+  "invoice": "lnbc50u1lllllllpp5vmakvup9fulru2j7g3pzfg5cqpuezme4trchn6mmch4sqcchkrvqdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfp4q3u2u5u0v4qzct6sal6yr8eqvxdt0n2hwd75xeznxtpsn74p8c9ksrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77cnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp56twat0hpqyr667hx7pmdprmhc03pmw308en5kh74may0xdlmr7tq9q5sqqqqqqqqqgqqqqqysgq8hyqp59256gnp0p8zhuu7mk4jee6jr43qcsemqxqr4j09kda9c7pe40vyut3kndguqetrgtk9gsrcxa6wfvxl0p4rjm5rglssyfv7fsq4sjsmh",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "66fb6670254f3e3e2a5e444224a2980079916f3558f179eb7bc5eb006317b0d8",
+  "payment_secret": "d2ddd5bee10107ad7ae6f076d08f77c3e21dba2f3e674b5fd5df48f337fb1f96",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2wsh",
+    "hex": "8f15ca71eca80585ea1dfe8833e40c3356f9aaee6fa86c8a6658613f5427c16d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2tr, named true",
+  "invoice": "lnbc50u1lllllllpp5rljr5tzngsnh6gvkw03t6ck2lt9encya6g9shqcqum9xfhg40mmsdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfp4p3u2u5u0v4qzct6sal6yr8eqvxdt0n2hwd75xeznxtpsn74p8c9ksrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77cnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp5cjy0w3dzd6ltud472avc6jggrhwat7a88mdf6htrdw2smaxpadzs9q5sqqqqqqqqqgqqqqqysgqyr6mhhhk3mwm4ad5k4w4zykpjgezjqf0hz543m7ncgzd00pdms58n8scszg5nn36fq42yt87cy5j583j0uua0gkcsqts4llk6qz2sdqp3utj59",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "1fe43a2c5344277d219673e2bd62cafacb99e09dd20b0b8300e6ca64dd157ef7",
+  "payment_secret": "c488f745a26ebebe36be57598d49081dddd5fba73eda9d5d636b950df4c1eb45",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2tr",
+    "hex": "8f15ca71eca80585ea1dfe8833e40c3356f9aaee6fa86c8a6658613f5427c16d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "description hash, named true",
+  "invoice": "lnbcrt10p1qqqqqqqpp5xvpvf6rg9xz4udpnmhe2vef094yqvfg7cmpc0tajndt3fleg57dshp5glqc848vrat3rv0c5au4flegml2yeg2mwp0c6rk6aejjcn5xvllqcqppxqppnp4qf28vpwdddghgz430vcg6mpc2e7awcl68zmgu0r32ruehhndgtwnjsp59x2ujxwrxa0jcj80psqygw20pvqwvctrjq9hxg2jk3agp0dd03cq9qrsgq7kq6gkvpgg6dj82zxu9ax43x0g5055fs55t9w5zvfwsdnwgd0acqtg967p65556rgupjvqfvl65l7ur8yesfvndppn5et2457l5nahcpps8t0k",
+  "network": "regtest",
+  "msat": "1",
+  "timestamp": 0,
+  "expiry_seconds": 1,
+  "final_cltv": 1,
+  "payment_hash": "3302c4e86829855e3433ddf2a6652f2d4806251ec6c387afb29b5714ff28a79b",
+  "payment_secret": "2995c919c3375f2c48ef0c0044394f0b00e66163900b732152b47a80bdad7c70",
+  "description": "",
+  "description_hash": "47c183d4ec1f5711b1f8a77954ff28dfd44ca15b705f8d0edaee652c4e8667fe",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": true,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ },
+ {
+  "name": "every field, p2pkh, named false",
+  "invoice": "lnbc50u1lllllllpp5ctd9wzwk68wt294dku5ec3w99xqrwte99khhdgapal7jcl2s6mgqdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfpp3n9g9jfe4hckffnacvjfm876qramxwccdrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77csp5hcyr0wuga4jw2zugkeld78yxp0q3s4q5ddwf7wtgvhgzuvn27ygq9q5sqqqqqqqqqgqqqqqysgqj6qecxnjrpxz3zdh7r3u8k3h0qld2yx66lwhnvempca6ntg3xva3n0tvc7fcgemxh74axc5qa27uu9zhf8mqmtunppzrf55cy5f5fagpkaw88q",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "c2da5709d6d1dcb516adb7299c45c52980372f252daf76a3a1effd2c7d50d6d0",
+  "payment_secret": "be0837bb88ed64e50b88b67edf1c860bc11854146b5c9f396865d02e326af110",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2pkh",
+    "hex": "9950592735be2c94cfb86493b3fb401f7667630d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2sh, named false",
+  "invoice": "lnbc50u1lllllllpp5k297rvyx963qv5c6etnqj07nmlkypc3cmp7d7w7whwr72yhw694sdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfppjn9g9jfe4hckffnacvjfm876qramxwccdrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77csp57f2a84aweul3wjj2k8vgprza67ksp8h5lhd65dn96546k0an6aqs9q5sqqqqqqqqqgqqqqqysgqxm5g2ut672kwldhsqa30w2wz92t5wwytsrye2fq9trm3skcxl7wh9erqkc5mcvt0qn5fc6z84t00xuthjgvdydaggtdg32f0csv84jqqxj4mrh",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "b28be1b0862ea206531acae6093fd3dfec40e238d87cdf3bcebb87e512eed16b",
+  "payment_secret": "f255d3d7aecf3f174a4ab1d8808c5dd7ad009ef4fddbaa3665d52bab3fb3d741",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2sh",
+    "hex": "9950592735be2c94cfb86493b3fb401f7667630d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2wpkh, named false",
+  "invoice": "lnbc50u1lllllllpp52wq6y2azh784eqf3znv0t33fap8hyl9nvcrdplqmu9uwtu9elszqdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfppqn9g9jfe4hckffnacvjfm876qramxwccdrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77csp5c482yhygplgquld0mwsmhq5am0e9s5ugfr9znp4vgd7u9wpc09zq9q5sqqqqqqqqqgqqqqqysgqnzu0rzwkvzhmhwnaehpt36y7mx6rfjhmyt8v9gnt6t684ewjj8m4fuscv98fm4ntyuqyh3qjl0hk9cu6t56fhahmade768hah445etqqslk7pu",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "5381a22ba2bf8f5c813114d8f5c629e84f727cb36606d0fc1be178e5f0b9fc04",
+  "payment_secret": "c54ea25c880fd00e7dafdba1bb829ddbf258538848ca2986ac437dc2b8387944",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2wpkh",
+    "hex": "9950592735be2c94cfb86493b3fb401f7667630d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2wsh, named false",
+  "invoice": "lnbc50u1lllllllpp5l0yed78vp556ap8qyadwd0hwmlm25r28j6ygmfjvfm0f5y3j09wqdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfp4q3u2u5u0v4qzct6sal6yr8eqvxdt0n2hwd75xeznxtpsn74p8c9ksrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77csp542vds30gs2r2gh2yghjrulzvjwlhnl3utquthrp9gph6a8qyrh4q9q5sqqqqqqqqqgqqqqqysgqva555dr6x7pg09v0f9r2v53htmhc5njwjthacuels76e6h4kctknsmjjq74r5ddf4tcc8r0aufr0mrkd5xrksmmp9c6tcgzvdh2z72cq6s20vr",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "fbc996f8ec0d29ae84e0275ae6beeedff6aa0d4796888da64c4ede9a1232795c",
+  "payment_secret": "aa98d845e88286a45d4445e43e7c4c93bf79fe3c5838bb8c25406fae9c041dea",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2wsh",
+    "hex": "8f15ca71eca80585ea1dfe8833e40c3356f9aaee6fa86c8a6658613f5427c16d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "every field, p2tr, named false",
+  "invoice": "lnbc50u1lllllllpp5s5skjjlv2xc3pkyy9pg5uwsgtaaa4qggp7cjclasf3jwqzdnrjysdpjtfmk26fqfdskven9v5kzpe5h5hnfet8g420zqctwvss0p8axsqmq8q8a04uqcq8rhxk2qqxqyjw5qfp4p3u2u5u0v4qzct6sal6yr8eqvxdt0n2hwd75xeznxtpsn74p8c9ksrzjq2gpydumtlc7ptxn3gk0tgzfqgdh6uudyz0t9sfe4ns97aalztmnd7wvmzsu2zqqq8hxk2qpktg9uq0aayr84qwla4gk57gwg7gveca234zgnfp0ad95j7ylfgzw0k4vagga4dar037wvmzsu2zqqqthxk2qzktg9uqhaagpgllg2aa4022waduqsshp0lt7ze9jjg8aquga2ecuvfrr4v4zfpxheenv2r3ggqqp7u6egqwedqhsrlh4s9e7tcppztgrvkv9nn0p8cwenqt9wemmtgjl70nwsm027093hzv2yl8xd3gw9pqqqfmnt9qzt95z7qn77csp57hzpsgvw8sysy6wtw2rqhkcp0wsedv242rq623gm7l9n6slg7yxs9q5sqqqqqqqqqgqqqqqysgqp0c4d0qwa0vsu4f3amg6yge44wxnj7pty9u58vtv3hme0ktw83ph9faylj6yktlhezcapflp8g4dykj36sps8ra5erqjsegsp98clvqql2x587",
+  "network": "mainnet",
+  "msat": "5000000",
+  "timestamp": 34359738367,
+  "expiry_seconds": 604800,
+  "final_cltv": 4000000000,
+  "payment_hash": "8521694bec51b110d88428514e3a085f7bda81080fb12c7fb04c64e009b31c89",
+  "payment_secret": "f5c418218e3c090269cb72860bdb017ba196b15550c1a5451bf7cb3d43e8f10d",
+  "description": "Zwei Kaffee, 日本語 and 🦀",
+  "description_hash": "",
+  "metadata": "01fafaf0",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14,
+   17,
+   48,
+   99
+  ],
+  "fallbacks": [
+   {
+    "kind": "p2tr",
+    "hex": "8f15ca71eca80585ea1dfe8833e40c3356f9aaee6fa86c8a6658613f5427c16d"
+   }
+  ],
+  "routes": [
+   [
+    {
+     "node": "029012379b5ff1e0acd38a2cf5a049021b7d738d209eb2c139ace05f77bf12f736",
+     "scid": "18000000000000000001",
+     "base": 4000000001,
+     "rate": 3000000001,
+     "cltv": 65001
+    }
+   ],
+   [
+    {
+     "node": "03bfdaa2d4f21c8f2199c7551a8913485fd69692f13e9409cfb559d423b56f46f8",
+     "scid": "18000000000000000002",
+     "base": 4000000002,
+     "rate": 3000000002,
+     "cltv": 65002
+    },
+    {
+     "node": "028ffd0aef6af529dd6f01085c2ffafc2c965241fa0e23aace38c48c756544909a",
+     "scid": "18000000000000000003",
+     "base": 4000000003,
+     "rate": 3000000003,
+     "cltv": 65003
+    },
+    {
+     "node": "02e7cbc04225a06cb30b39bc27c3b3302caecef6b44bfe7cdd0dbd5e7963713144",
+     "scid": "18000000000000000004",
+     "base": 4000000004,
+     "rate": 3000000004,
+     "cltv": 65004
+    }
+   ]
+  ]
+ },
+ {
+  "name": "description hash, named false",
+  "invoice": "lnbcrt10p1qqqqqqqpp5wwcxn5nj0quuuk4cfwcnrmq4tfrkhww53mmcu5u8neqsrl6pyssqhp5glqc848vrat3rv0c5au4flegml2yeg2mwp0c6rk6aejjcn5xvllqcqppxqppsp5jgctkyfuzqp9nq9qmd0nm9ppgwx4nnpjvus2r34ecsc4gywwuzrq9qrsgqns8tyuu387djgy8ygqndks0kv4ve7jra2mcwey0dl6gl2tv7wk2sy3wnrfupuudvlmy9neuk0rwuufn5lt3celgjele5mzwyuyf0dmcphclaf8",
+  "network": "regtest",
+  "msat": "1",
+  "timestamp": 0,
+  "expiry_seconds": 1,
+  "final_cltv": 1,
+  "payment_hash": "73b069d2727839ce5ab84bb131ec155a476bb9d48ef78e53879e4101ff412420",
+  "payment_secret": "9230bb113c10025980a0db5f3d9421438d59cc326720a1c6b9c4315411cee086",
+  "description": "",
+  "description_hash": "47c183d4ec1f5711b1f8a77954ff28dfd44ca15b705f8d0edaee652c4e8667fe",
+  "metadata": "",
+  "payee": "02547605cd6b51740ab17b308d6c38567dd763fa38b68e3c7150f99bde6d42dd39",
+  "named": false,
+  "features": [
+   8,
+   14
+  ],
+  "fallbacks": [],
+  "routes": []
+ }
+]
