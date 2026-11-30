@@ -1,0 +1,14 @@
+Where these vectors come from
+=============================
+
+macaroons.json
+  Made by scripts/vectors/macaroon with gopkg.in/macaroon.v2 v2.1.0 (BSD
+  3-clause), the version that Aperture and lnget use. That library made and
+  encoded every macaroon. The program computed each `steps` value with Go's
+  crypto/hmac, and checked that the last one is the library's signature.
+  The macaroons called "v1" and "v1 with caveats" use the key, identifier,
+  location and caveats from the libmacaroons README.
+
+Run `scripts/vectors/run.sh <directory>` to make the file again. Only the
+two third-party macaroons change, because the library picks a random nonce
+for each.
