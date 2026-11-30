@@ -7,4 +7,4 @@ reversal is a new record that names the old one.
 
 | ADR | Decision |
 | --- | --- |
-| [001](001-design.md) | Sans-I/O packages, the protocol revisions, and the rules for paying and for checking payment |
+| [001](001-design.md) | Sans-I/O packages, the protocol revisions, the rules for paying and for checking payment, and (addendum) effects, the Weft runtime and simulation |

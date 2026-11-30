@@ -285,3 +285,106 @@ and uses regtest.
   the MPP drafts say how a client should choose. Stoa's policy will list
   the protocols in order of preference, and a client never pays more
   than one challenge for one request.
+
+## Addendum: 2026-11-30, effects, the Weft runtime and simulation
+
+The decision above is unchanged. It left open what carries out the
+actions that the state machines return, and how simulation tests the
+whole system. From here on those actions are called **effects**.
+
+**Each protocol state machine is a pure step.** It has the shape
+`step(model, event) -> #(model, List(Effect))`, or returns a typed
+refusal that leaves the model unchanged. An effect is a value that
+describes work, such as storing a reservation, paying a `Payable`,
+looking up a payment, setting a timer or sending a credential. Running
+it is never part of the step. These rules apply to every machine:
+
+- Each effect that can have a result carries an identifier, and its
+  result comes back as an event with the same identifier. An event that
+  is late, repeated, or for an effect the machine is no longer waiting
+  for must be safe, and tests must show that it is.
+- An effect that depends on a durable write is returned only after an
+  event confirms the write. A payment therefore cannot be requested
+  before its reservation is stored, and a resource cannot be released
+  before its proof is accepted. The order of the list never takes the
+  place of that event.
+- A result that is unknown has its own event. It is not a failure. A
+  crash is tested by rebuilding the machine from its stored state and
+  repeating whatever it may have already done.
+- The model holds only what later steps need. Use types, not checks at
+  run time, to rule out states that cannot happen. A different state
+  machine for each phase is fine when it removes invalid states.
+
+**Weft runs the machines only where a process is needed.** A new
+package, `stoa_runtime`, carries out effects on the BEAM. It depends on
+the `stoa` package and Weft, and the only other package it may use is
+`stoa_crypto`. No other production package may depend on Weft,
+`gleam_otp` or `gleam_erlang`, and no protocol package may depend on
+`stoa_runtime`. A caller with a runtime of its own can use the protocol
+packages without it.
+
+- Use Weft's `state_machine` where a process has real phases or named
+  timeouts, such as paying and then looking up an unknown result. Use
+  Weft's runs for work that needs a deadline or a limit on how much
+  happens at once. Use an actor for plain state with no phases. If an
+  ordinary function call is enough, start no process.
+- The process passes events to the pure step and carries out the effects
+  it returns. It makes no payment or acceptance decision of its own. It
+  never holds the only copy of something that a crash must not lose.
+- The caller passes in the wallet, the database, the HTTP client, the
+  clock and the timers, each through a small typed interface. Those
+  interfaces belong to the runtime. The protocol packages never see
+  them, so this is not the rejected design in which the protocol code
+  performs I/O through callbacks.
+
+**Testing has three layers.**
+
+1. **Property tests** cover the codecs, the money arithmetic and each
+   pure step. They generate long sequences of events, including late,
+   repeated and unexpected ones. Each machine is compared with a simpler
+   model, where one can be written independently, and its invariants are
+   checked after every event.
+2. **Simulation of the pure machines** runs a client and a server
+   together, with fake wallets, databases and networks driven by one
+   seed. It is fast enough to run many seeds in CI. It covers every
+   crash point and every lost, repeated or reordered answer within a
+   stated size.
+3. **Deterministic simulation (DST) of the real runtime** lives in
+   `stoa_sim`, a package that is never released. It runs the production
+   `stoa_runtime`, including its Weft processes, with injected clocks,
+   timers, randomness and message order. Faults are added only where the
+   caller's interfaces are: the wallet, the database, the network and
+   process restarts. They include a commit or payment that succeeds but
+   whose answer is lost, hostile challenges and credentials, and many
+   requests at once.
+
+Both simulations check the invariants after every event, and then run a
+heal phase. The heal phase stops adding faults, and every operation must
+then finish or reach a typed result that an operator can act on. It must
+not hide a stall by restarting the system or giving it more time.
+`stoa_sim` runs each seed twice and fails if the two traces differ. It
+also reports what each campaign reached, such as payments, unknown
+results, retries, refunds and crashes at each step, and fails if a
+campaign misses one it promises to cover. Running many seeds proves
+nothing if none of them makes a payment.
+
+The invariants are the ones in "How it is tested", and these:
+
+- What has been spent or reserved, including routing fees, never exceeds
+  the policy's limits, even across a crash or concurrent payments.
+- Each resource is released only for an accepted payment that covers it,
+  and no more times than its policy allows. A retry that only repeats a
+  stored result does not count as another release.
+- A session's balance is never negative. What was added equals what was
+  spent, held, refunded and left. Refund routing fees are counted
+  separately. At most one refund payment settles.
+- Secrets never appear in logs, traces, errors or the simulator's own
+  output. The simulation's keys and preimages are fake, so a failing
+  seed can be shared.
+
+A simulation is trusted only after it has been tested itself. A known
+bug is put back to see whether the normal campaign finds it, and
+mutations are made to the machines and the runtime. Every failing seed
+is kept and recorded as a bug in the product, a fault in the simulation,
+or a question about policy. A seed is never dropped or loosened to make
+CI pass.
