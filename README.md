@@ -17,12 +17,24 @@ HTTP 402:
 
 ## Status
 
-Design only. No protocol code has been written, and the API will change.
-Do not use it with real money. The specifications are drafts too:
-`docs/adr/001-design.md` says which revision of each one Stoa follows
-and where it is stricter.
+Stoa cannot make or accept a payment yet. Its foundation is built: reading
+BOLT11 invoices and checking their signatures (`bolt11`), the macaroons
+that L402 uses (`macaroon`), the cryptography they need (`stoa_crypto`),
+and a type for values that must not be printed (`stoa_secret`). The
+project's own linter keeps the packages apart.
+
+L402, MPP, the spending policy, the payment state machines, their runtime
+and their simulation do not exist. The API will change, and no outside
+reader has reviewed any of this, so do not use it with real money.
+
+The specifications for L402 and MPP are drafts. `docs/adr/001-design.md`
+says which revision of each one Stoa will follow, and where it will be
+stricter.
 
 ## Principles
+
+These are the rules for the whole design. The payment and state-machine
+parts are not built yet.
 
 - **Sans-I/O.** The protocol packages make no network or database call,
   read no clock and draw no randomness. Those arrive as events and typed
@@ -38,8 +50,30 @@ and where it is stricter.
 
 ## Building
 
-There is nothing to build yet. Stoa will need Gleam 1.19.2 or later and
-Erlang/OTP 29.
+You need Gleam 1.19.2 or later and Erlang/OTP 29, with the curve secp256k1
+in its OpenSSL. Some Linux distributions leave that curve out. Then no
+invoice can be verified.
+
+```sh
+make check          # format, build, tests, lint and docs, as CI does
+make check-bolt11   # the same checks for one package
+make help           # every command
+```
+
+The first build downloads the Gleam dependencies. After that, no check
+uses the network.
+
+To use a package in another project, add it as a Git dependency. Gleam gets
+the Stoa packages that it needs from the same commit. Give every Stoa
+package the same `ref`:
+
+```toml
+[dependencies]
+bolt11 = { git = "<repository URL>", ref = "<commit>", path = "packages/bolt11" }
+```
+
+`CLAUDE.md` has the rules for working on Stoa, and `docs/gleam-style.md` is
+the style guide.
 
 ## Licence
 
