@@ -1,0 +1,28 @@
+Where these vectors come from
+=============================
+
+spec_invoices.json
+  bolt11/invoice-test.json from lightning/bolts at commit
+  191462825ae341f0a27098765c075f01ca9bc6c2, unchanged. It holds all 31
+  examples in BOLT 11. Their expected fields, in spec_test.gleam, come from
+  the breakdowns in 11-payment-encoding.md at the same commit.
+  Licence: Creative Commons Attribution 4.0 International, by the
+  authors of the Lightning Network specifications.
+  https://creativecommons.org/licenses/by/4.0/
+
+lnd_invoices.json
+  Made by scripts/vectors/bolt11 with lnd v0.21.8-beta's zpay32 (MIT). Its
+  encoder wrote each invoice, and the program recorded each field that it
+  gave the encoder.
+
+crafted_invoices.json
+  Made by the same program. zpay32 will not make these invoices, so the
+  program has its own encoder. It uses btcutil v1.1.6 for bech32 (ISC) and
+  btcec v2.5.0 for the signatures (ISC). `lnd_accepts` is what zpay32's
+  decoder said about each one.
+
+recovery.json
+  Made by the same program with btcec v2.5.0, which uses decred's
+  dcrec/secp256k1 v4.4.0 (ISC). An empty `key` means that it found none.
+
+Run `scripts/vectors/run.sh <directory>` to make the last three again.
