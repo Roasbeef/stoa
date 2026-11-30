@@ -1,0 +1,51 @@
+Where these vectors come from
+=============================
+
+All of the JSON files are made by scripts/vectors/l402. Every key, preimage
+and token ID comes from a fixed string. There is no real token or invoice.
+Anyone can make these keys, so nobody should ever pay one of the invoices.
+
+The program uses these:
+
+  Aperture v0.6.0 (MIT), from the Go module cache. These six files are the
+  same, byte for byte, as in commit 1f2e5a1, which is v0.6.1: l402/caveat.go,
+  header.go, identifier.go, satisfier.go and service.go, and mint/mint.go.
+  They are the parts that the program uses. l402/client_interceptor.go is
+  different, and the program does not call it.
+  lnd v0.21.0-beta.rc2.0.20260630214209-40c64f9db30d's zpay32 (MIT), for
+  the invoices.
+  gopkg.in/macaroon.v2 v2.1.0 (BSD 3-clause), and btcec v2.5.0 (ISC).
+
+minted.json
+  Aperture's Mint made each token, with each kind of caveat that its own
+  limiter adds. `aperture_accepts` is what its VerifyL402 said for the
+  service `search`. Its random token IDs come from the fixed strings.
+
+challenges.json
+  The program wrote each value. `aperture` is what Aperture's client finds in
+  it. The program has a copy of that client's regular expression, which is
+  not exported. It is the same in v0.4.0, v0.4.2 and 1f2e5a1. `lnget` is what
+  lnget finds at commit 0c46ce7 (MIT). The program has a copy of its regular
+  expression and the same steps around it. All of the results were compared
+  with lnget's own code at that commit, and were the same.
+
+credentials.json
+  Aperture's SetHeader wrote the credentials that Aperture and lnget send.
+  The program wrote the others. `aperture_reads` is what FromHeader said. It
+  does not verify the token.
+
+identifiers.json
+  The bytes, and what DecodeIdentifier said about them.
+
+caveat_decisions.json
+  What Aperture's VerifyCaveats said about every sequence of up to three
+  caveats, after each of five lists. It used the services, timeout and
+  capabilities satisfiers. scripts/vectors/l402/main.go explains the order
+  of the bits.
+
+Run `scripts/vectors/l402/run.sh <directory>` to make all of these again. It
+is the same each time, and it downloads nothing.
+
+The examples in spec_test.gleam are from bLIP-26 (CC0), in lightning/blips
+pull request 26 at commit 697ae354c205f1aacc450e72067c92a7f2467321. The git
+blob of the file is 0b01318c105f21e429b8584cc9bb67db39f1f778.
