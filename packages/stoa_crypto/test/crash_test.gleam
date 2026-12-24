@@ -155,7 +155,7 @@ pub fn a_crash_shows_nothing_from_an_invoice_test() {
     invoice,
     verified,
     bolt11.text(verified),
-    bolt11.payment_secret(verified),
+    bolt11.destination(verified),
     bolt11.description(verified),
   )
   let assert Ok(report) =
@@ -168,7 +168,8 @@ pub fn a_crash_shows_nothing_from_an_invoice_test() {
   })
 
   // Without the types, the same values are found.
-  let exposed = stoa_secret.expose(bolt11.payment_secret(verified))
+  let assert bolt11.Direct(payment_secret:, ..) = bolt11.destination(verified)
+  let exposed = stoa_secret.expose(payment_secret)
   let assert Ok(report) =
     ffi_crash.crash_report(fn() {
       let assert Ok(Nil) = refuse(#(exposed, invoice_text))

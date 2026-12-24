@@ -58,7 +58,7 @@ pub fn the_usual_invoice_is_accepted_test() {
   let assert Ok(invoice) = support.read(support.with_fields([]))
   assert bolt11.amount(invoice) == None
   assert bolt11.expires_at(invoice) == 1_700_000_000 + 3600
-  assert bolt11.final_cltv_delta(invoice) == 18
+  let assert #(_, 18, []) = support.direct(invoice)
   assert features.bits(bolt11.features(invoice)) == []
 }
 
@@ -421,7 +421,7 @@ pub fn addresses_and_routes_may_repeat_test() {
   let assert Ok(invoice) =
     support.read(support.with_fields([address(17), route, address(18), route]))
   assert list.length(bolt11.fallbacks(invoice)) == 2
-  assert list.length(bolt11.routes(invoice)) == 2
+  assert list.length(support.direct(invoice).2) == 2
   assert list.first(bolt11.fallbacks(invoice))
     == Ok(bolt11.PublicKeyHash(<<0:size(160)>>))
 }
@@ -433,7 +433,7 @@ pub fn the_defaults_are_used_only_for_a_missing_field_test() {
     let assert Ok(invoice) = support.read(support.with_fields(fields))
     #(
       bolt11.expires_at(invoice) - bolt11.timestamp(invoice),
-      bolt11.final_cltv_delta(invoice),
+      support.direct(invoice).1,
     )
   }
   assert read([]) == #(3600, 18)
@@ -462,7 +462,7 @@ pub fn the_size_limit_of_a_number_is_exact_test() {
       ]),
     )
   assert bolt11.expires_at(invoice) == 1_700_000_000 + largest
-  assert bolt11.final_cltv_delta(invoice) == largest
+  assert support.direct(invoice).1 == largest
 
   [#(6, ExpiryField), #(24, FinalCltvField)]
   |> list.each(fn(entry) {
@@ -547,7 +547,7 @@ pub fn a_route_is_whole_hops_and_at_least_one_test() {
   assert refused([route(50)]) == WrongFieldLength(RouteField)
   assert refused([route(52)]) == WrongFieldLength(RouteField)
   let assert Ok(invoice) = support.read(support.with_fields([route(102)]))
-  let assert [[_, _]] = bolt11.routes(invoice)
+  let assert [[_, _]] = support.direct(invoice).2
 }
 
 // --- unknown fields -------------------------------------------------------------------------------
@@ -555,12 +555,12 @@ pub fn a_route_is_whole_hops_and_at_least_one_test() {
 /// A field with an unknown tag is skipped, even when it is repeated, and
 /// even when its data would be a bad value for a known field.
 pub fn unknown_fields_are_skipped_test() {
-  let known = [1, 3, 5, 6, 9, 13, 16, 19, 23, 24, 27]
+  let known = [1, 3, 5, 6, 9, 13, 16, 19, 20, 23, 24, 27]
   let unknown =
     list.repeat(Nil, 32)
     |> list.index_map(fn(_, tag) { tag })
     |> list.filter(fn(tag) { !list.contains(known, tag) })
-  assert list.length(unknown) == 21
+  assert list.length(unknown) == 20
 
   list.each(unknown, fn(tag) {
     let field = support.field(tag, <<0:size(255)>>)
@@ -749,7 +749,7 @@ pub fn an_invoice_prints_nothing_that_it_holds_test() {
     string.inspect(#(
       invoice,
       verified,
-      bolt11.payment_secret(verified),
+      bolt11.destination(verified),
       bolt11.text(verified),
       bolt11.description(verified),
     ))

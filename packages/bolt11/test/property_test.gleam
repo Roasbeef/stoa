@@ -306,7 +306,7 @@ pub fn an_invoice_has_the_values_it_was_built_from_test() {
     == <<model.hash:size(256)>>
   assert bolt11.expires_at(invoice) - bolt11.timestamp(invoice)
     == option.unwrap(model.expiry, 3600)
-  assert bolt11.final_cltv_delta(invoice) == option.unwrap(model.cltv, 18)
+  assert support.direct(invoice).1 == option.unwrap(model.cltv, 18)
   assert option.map(bolt11.metadata(invoice), stoa_secret.expose)
     == model.metadata
 }

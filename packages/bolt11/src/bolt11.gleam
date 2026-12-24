@@ -25,7 +25,7 @@
 //// ## Flow
 ////
 //// `parse` → `read_prefix` → `read_signed` → `read_fields` → `read_field` →
-//// `finish`, then `verify` → `payee_of`
+//// `finish` → `destination_of`, then `verify` → `payee_of`
 ////
 //// 1. `parse` limits the text's size, checks the bech32 form and splits the
 ////    data into the signed part and the signature. It keeps the exact bytes
@@ -34,11 +34,24 @@
 ////    the multiplier, and the pico-bitcoin rule, and nothing is rounded.
 //// 3. `read_fields` walks the tagged fields with `read_field` until nothing
 ////    is left. Unknown fields are skipped.
-//// 4. `finish` requires the payment hash, the payment secret and one
-////    description, and fills in the defaults.
+//// 4. `finish` requires the payment hash and one description, and fills in
+////    the defaults. `destination_of` decides whether the payment goes to a
+////    node, with a payment secret, or into a blinded path.
 //// 5. `verify` hashes the kept bytes. `payee_of` takes the key that the
 ////    invoice names, or recovers it. The signature is then checked under that key
 ////    with the function that the caller passed in.
+////
+//// ## Blinded invoices
+////
+//// This also reads the `b` field of bLIP-39, a draft that lnd implements.
+//// Such an invoice has blinded paths in place of a payment secret, and its
+//// payee is usually a key made for that one invoice, which names no node.
+//// `destination` gives one or the other, so no caller can use a value that
+//// means nothing for the invoice it has. The bLIP forbids an `s` or `r`
+//// field beside a `b` field, and this reader refuses both. It allows an `n`
+//// field, which the bLIP advises against, because a payee that names itself
+//// harms only its own privacy. A `c` field means nothing here, and lnd still
+//// writes one, so it is read and then dropped. See `bolt11/blinded_path`.
 ////
 //// ## What is refused and what is ignored
 ////
@@ -53,8 +66,8 @@
 //// - **A second `d`, `h`, `m`, `n`, `x`, `c` or `9` field.** The text does
 ////   not say which one to use, and two readers could choose different ones.
 ////   A wallet could then pay a different payee, or use a different expiry,
-////   from the ones that the policy approved. `f` and `r` can be repeated,
-////   because the text allows that.
+////   from the ones that the policy approved. `f`, `r` and `b` can be
+////   repeated, because their texts allow that.
 //// - **Padding that is not zero, or that fills a whole group**, and a
 ////   field, data or signature that ends early. One set of fields then has
 ////   only one encoding.
@@ -71,6 +84,7 @@
 //// A testnet invoice does not say which testnet it is for, and a signet
 //// invoice does not say which signet, because their prefixes are the same.
 
+import bolt11/blinded_path.{type BlindedPath}
 import bolt11/features.{type Features}
 import bolt11/internal/bech32
 import bolt11/internal/secp256k1
@@ -147,6 +161,32 @@ pub type Fallback {
   ScriptHash(hash: BitArray)
 }
 
+/// Where a payment goes, and how the payee knows which invoice it is for. An
+/// invoice has one of these and never parts of both.
+pub type Destination {
+  /// To the node that `payee` gives.
+  Direct(
+    /// The secret of 32 bytes that lets the payee know that a payment is
+    /// for this invoice. It is not the preimage.
+    payment_secret: Secret(BitArray),
+    /// The smallest delay the payee accepts on the last hop, in blocks, or
+    /// 18 if the invoice does not give one. The payee chooses it, and a
+    /// failed payment can stay locked for that long. It can be in the
+    /// billions, so a policy must limit it.
+    final_cltv_delta: Int,
+    /// The routes to a payee whose channels are not public, in order of
+    /// preference. Each lists its hops from first to last, and has at least
+    /// one. Most invoices have no routes.
+    routes: List(List(Hop)),
+  )
+
+  /// Into one of these blinded paths, in the order the invoice has them.
+  /// `payee` is then only the key that signed the invoice. It is usually
+  /// not a node, and a payment must not be sent to it. The path's own delay
+  /// takes the place of a final delay, and a policy must limit it too.
+  Blinded(first: BlindedPath, others: List(BlindedPath))
+}
+
 /// One channel on the way to a payee whose channels are not public. The
 /// signature covers it, but only the payee says it is true.
 pub type Hop {
@@ -199,6 +239,9 @@ pub type Field {
 
   /// `r`, a route.
   RouteField
+
+  /// `b`, one or more blinded paths.
+  BlindedPathField
 }
 
 /// Why text is not an invoice that Stoa accepts. No variant holds any of
@@ -229,7 +272,7 @@ pub type ParseError {
   /// The amount is not a whole number of millisatoshis.
   FractionOfMillisatoshi
 
-  /// The amount is more than `msat.max`.
+  /// The amount, or a limit in a blinded path, is more than `msat.max`.
   AmountTooLarge
 
   /// It is too short to hold a timestamp and a signature.
@@ -238,7 +281,8 @@ pub type ParseError {
   /// A field, or the space after the last one, ends before it should.
   TruncatedField
 
-  /// A field of fixed length, a route or an address has the wrong length.
+  /// A field of fixed length, a route, an address or a blinded path has the
+  /// wrong length.
   WrongFieldLength(field: Field)
 
   /// A field's padding is not zero, or is a whole group or more.
@@ -247,13 +291,15 @@ pub type ParseError {
   /// A field that can appear only once appears again.
   RepeatedField(field: Field)
 
-  /// A field that every invoice must have is missing.
+  /// A field that the invoice must have is missing. Without a blinded path,
+  /// that includes the payment secret.
   MissingField(field: Field)
 
   /// It has both a description and a description hash, or neither.
   NotOneDescription
 
-  /// A number or the features start with a zero group.
+  /// A number or the features start with a zero group. In a blinded path,
+  /// the features start with a zero byte or a length could be shorter.
   NotMinimal(field: Field)
 
   /// A number has more than `limits.max_number_groups` groups.
@@ -264,6 +310,15 @@ pub type ParseError {
 
   /// The payee's key is not a point on the curve.
   InvalidPayeeKey
+
+  /// It has this field, a payment secret or a route, beside a blinded path.
+  NotWithBlindedPath(field: Field)
+
+  /// A blinded path has no hops, so it has no introduction node.
+  EmptyBlindedPath
+
+  /// A key in a blinded path is not a point on the curve.
+  InvalidBlindedPathKey
 
   /// The recovery id is not 0 to 3.
   InvalidRecoveryId
@@ -309,15 +364,13 @@ type Contents {
 type Details {
   Details(
     payment_hash: PaymentHash,
-    payment_secret: BitArray,
+    destination: Destination,
     description: Description,
     metadata: Option(BitArray),
     named_payee: Option(BitArray),
     expiry: Int,
-    final_cltv_delta: Int,
     features: Features,
     fallbacks: List(Fallback),
-    routes: List(List(Hop)),
   )
 }
 
@@ -336,6 +389,7 @@ type Fields {
     features: Option(Features),
     fallbacks: List(Fallback),
     routes: List(List(Hop)),
+    blinded_paths: List(BlindedPath),
   )
 }
 
@@ -483,23 +537,27 @@ pub fn payment_hash(invoice: VerifiedInvoice) -> PaymentHash {
   contents(invoice).details.payment_hash
 }
 
-/// The secret of 32 bytes that lets the payee know that a payment is for
-/// this invoice. It is not the preimage.
+/// Where the payment goes: to the payee's node, or into a blinded path.
 ///
 /// ## Examples
 ///
 /// ```gleam
-/// bolt11.payment_secret(invoice)
-/// // -> Secret(..)
+/// case bolt11.destination(invoice) {
+///   Direct(payment_secret:, final_cltv_delta:, routes:) -> todo
+///   Blinded(first:, others:) -> todo
+/// }
 /// ```
-pub fn payment_secret(invoice: VerifiedInvoice) -> Secret(BitArray) {
-  stoa_secret.new(contents(invoice).details.payment_secret)
+pub fn destination(invoice: VerifiedInvoice) -> Destination {
+  contents(invoice).details.destination
 }
 
 /// The key that the signature is valid for, as a compressed point of 33
 /// bytes. The invoice names it, or it was recovered. If the invoice was
 /// changed, this is always a different key, so compare it with the key you
 /// expect whenever you know that key.
+///
+/// With a `Blinded` destination, the key is usually made for this invoice
+/// alone. It then names no node, and there is no key to compare it with.
 ///
 /// ## Examples
 ///
@@ -536,22 +594,6 @@ pub fn timestamp(invoice: VerifiedInvoice) -> Int {
 pub fn expires_at(invoice: VerifiedInvoice) -> Int {
   let contents = contents(invoice)
   contents.timestamp + contents.details.expiry
-}
-
-/// The smallest delay the payee accepts on the last hop, in blocks, or 18
-/// if the invoice does not give one.
-///
-/// The payee chooses this number, and a failed payment can stay locked for
-/// that long. It can be in the billions, so a policy must limit it.
-///
-/// ## Examples
-///
-/// ```gleam
-/// bolt11.final_cltv_delta(invoice)
-/// // -> 18
-/// ```
-pub fn final_cltv_delta(invoice: VerifiedInvoice) -> Int {
-  contents(invoice).details.final_cltv_delta
 }
 
 /// The invoice's feature bits. A payer must not pay unless it supports
@@ -619,19 +661,6 @@ pub fn fallbacks(invoice: VerifiedInvoice) -> List(Fallback) {
   contents(invoice).details.fallbacks
 }
 
-/// The routes to a payee whose channels are not public, in order of
-/// preference. Each lists its hops from first to last.
-///
-/// ## Examples
-///
-/// ```gleam
-/// bolt11.routes(invoice)
-/// // -> [[Hop(..), Hop(..)]]
-/// ```
-pub fn routes(invoice: VerifiedInvoice) -> List(List(Hop)) {
-  contents(invoice).details.routes
-}
-
 /// A verified invoice's contents. They are exposed only inside this module,
 /// and each function above returns one part of them.
 fn contents(invoice: VerifiedInvoice) -> Contents {
@@ -644,6 +673,17 @@ fn bech32_error(error: bech32.Bech32Error) -> ParseError {
     bech32.MixedCase -> MixedCase
     bech32.InvalidCharacter | bech32.Incomplete -> NotBech32
     bech32.BadChecksum -> BadChecksum
+  }
+}
+
+/// The same error in this module's type.
+fn blinded_path_error(error: blinded_path.ReadError) -> ParseError {
+  case error {
+    blinded_path.WrongLength -> WrongFieldLength(BlindedPathField)
+    blinded_path.NoHops -> EmptyBlindedPath
+    blinded_path.NotShortest -> NotMinimal(BlindedPathField)
+    blinded_path.InvalidKey -> InvalidBlindedPathKey
+    blinded_path.TooLarge -> AmountTooLarge
   }
 }
 
@@ -778,6 +818,7 @@ fn read_signed(signed: BitArray) -> Result(#(Int, Details), ParseError) {
       features: None,
       fallbacks: [],
       routes: [],
+      blinded_paths: [],
     )
 
   // `parse` already checked that there are enough bits for a timestamp.
@@ -911,6 +952,16 @@ fn read_field(
       Fields(..fields, routes: list.append(fields.routes, [route]))
     }
 
+    // b
+    20 -> {
+      use bytes <- result.try(whole_bytes(data, BlindedPathField))
+      use paths <- result.map(
+        blinded_path.read(bytes) |> result.map_error(blinded_path_error),
+      )
+      let blinded_paths = list.append(fields.blinded_paths, paths)
+      Fields(..fields, blinded_paths:)
+    }
+
     _ -> Ok(fields)
   }
 }
@@ -1036,27 +1087,43 @@ fn hops(bytes: BitArray, found: List(Hop)) -> Result(List(Hop), ParseError) {
 /// Requires the fields that every invoice has, and fills in the defaults.
 fn finish(fields: Fields) -> Result(Details, ParseError) {
   use payment_hash <- result.try(required(fields.payment_hash, PaymentHashField))
-  use payment_secret <- result.try(required(
-    fields.payment_secret,
-    PaymentSecretField,
-  ))
+  use destination <- result.try(destination_of(fields))
   use description <- result.map(one_description(fields))
 
   Details(
     payment_hash:,
-    payment_secret:,
+    destination:,
     description:,
     metadata: fields.metadata,
     named_payee: fields.payee,
     expiry: option.unwrap(fields.expiry, limits.default_expiry_seconds),
-    final_cltv_delta: option.unwrap(
-      fields.final_cltv_delta,
-      limits.default_final_cltv_delta,
-    ),
     features: option.lazy_unwrap(fields.features, features.none),
     fallbacks: fields.fallbacks,
-    routes: fields.routes,
   )
+}
+
+/// Where the payment goes. Without a blinded path, the payment secret is
+/// required. With one, a payment secret or a route is refused: a wallet
+/// that used either would go around the path, and show who the payee is.
+fn destination_of(fields: Fields) -> Result(Destination, ParseError) {
+  case fields.blinded_paths, fields.payment_secret, fields.routes {
+    [], secret, routes -> {
+      use secret <- result.map(required(secret, PaymentSecretField))
+      Direct(
+        payment_secret: stoa_secret.new(secret),
+        final_cltv_delta: option.unwrap(
+          fields.final_cltv_delta,
+          limits.default_final_cltv_delta,
+        ),
+        routes:,
+      )
+    }
+
+    // The final delay is dropped here. Each path's delay includes it.
+    [first, ..others], None, [] -> Ok(Blinded(first:, others:))
+    [_, ..], Some(_), _ -> Error(NotWithBlindedPath(PaymentSecretField))
+    [_, ..], None, [_, ..] -> Error(NotWithBlindedPath(RouteField))
+  }
 }
 
 /// The description or its hash. There must be exactly one of them, so two
