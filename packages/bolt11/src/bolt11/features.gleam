@@ -12,11 +12,12 @@
 //// BOLT 11 also says not to pay if a known feature's dependencies are
 //// missing. Today the only dependency of a feature that invoices use is
 //// `payment_secret`, for `basic_mpp`. BOLT 9 now assumes that feature, and
-//// `bolt11.parse` already requires the payment secret itself.
+//// `bolt11.parse` already requires the payment secret itself, or a blinded
+//// path in its place.
 
 import gleam/list
 
-/// The feature bits that are set.
+/// The feature bits that are set, in an invoice or in a blinded path.
 pub opaque type Features {
   Features(bits: List(Int))
 }
