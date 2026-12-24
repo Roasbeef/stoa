@@ -1,9 +1,11 @@
 // Command bolt11 makes the BOLT11 vectors that Stoa did not write itself.
 //
-// It writes three files to the directory given as its only argument:
+// It writes four files to the directory given as its only argument:
 //
 //   - lnd_invoices.json: invoices that lnd's zpay32 made, with every field
 //     that went into them.
+//   - lnd_blinded_invoices.json: invoices with blinded paths (bLIP-39), also
+//     from zpay32, with every field of each path.
 //   - crafted_invoices.json: signed invoices that zpay32 will not make. They
 //     are encoded by the small encoder below, and each records whether
 //     zpay32 accepts it.
@@ -31,6 +33,7 @@ import (
 	"github.com/btcsuite/btcd/chaincfg"
 	"github.com/btcsuite/btcd/chaincfg/chainhash"
 	secp "github.com/decred/dcrd/dcrec/secp256k1/v4"
+	sphinx "github.com/lightningnetwork/lightning-onion"
 	"github.com/lightningnetwork/lnd/lnwire"
 	"github.com/lightningnetwork/lnd/zpay32"
 )
@@ -64,6 +67,7 @@ func main() {
 	}
 	dir := os.Args[1]
 	write(dir, "lnd_invoices.json", lndInvoices())
+	write(dir, "lnd_blinded_invoices.json", blindedInvoices())
 	write(dir, "crafted_invoices.json", craftedInvoices())
 	write(dir, "recovery.json", recoveryVectors())
 }
@@ -285,6 +289,166 @@ func build(v invoiceJSON, params *chaincfg.Params, msat uint64) invoiceJSON {
 	return v
 }
 
+// --- blinded invoices from zpay32 ---------------------------------------------
+
+type blindedHopJSON struct {
+	Node string `json:"node"`
+	Data string `json:"data"`
+}
+
+// pathJSON has the 64-bit limits as text, because a JSON number may not hold
+// one exactly.
+type pathJSON struct {
+	Base     uint32           `json:"base"`
+	Rate     uint32           `json:"rate"`
+	Cltv     uint16           `json:"cltv"`
+	Min      string           `json:"min"`
+	Max      string           `json:"max"`
+	Features []int            `json:"features"`
+	Point    string           `json:"point"`
+	Hops     []blindedHopJSON `json:"hops"`
+}
+
+type blindedJSON struct {
+	Name     string     `json:"name"`
+	Invoice  string     `json:"invoice"`
+	Payee    string     `json:"payee"`
+	Features []int      `json:"features"`
+	Paths    []pathJSON `json:"paths"`
+}
+
+func pointOf(label string) string {
+	key := seed(label)
+	_, pub := btcec.PrivKeyFromBytes(key[:])
+
+	return hex.EncodeToString(pub.SerializeCompressed())
+}
+
+// path makes a path with a hop for each size of encrypted data.
+func path(label string, features []int, min, max uint64, sizes ...int) pathJSON {
+	p := pathJSON{
+		Base:     4_000_000_000,
+		Rate:     3_000_000_000,
+		Cltv:     65_000,
+		Min:      fmt.Sprint(min),
+		Max:      fmt.Sprint(max),
+		Features: features,
+		Point:    pointOf(label + " point"),
+	}
+	for i, size := range sizes {
+		data := make([]byte, 0, size+32)
+		for block := 0; len(data) < size; block++ {
+			data = append(data, seedSlice(
+				fmt.Sprintf("%s data %d %d", label, i, block),
+			)...)
+		}
+		p.Hops = append(p.Hops, blindedHopJSON{
+			Node: pointOf(fmt.Sprintf("%s hop %d", label, i)),
+			Data: hex.EncodeToString(data[:size]),
+		})
+	}
+
+	return p
+}
+
+func blindedInvoices() []blindedJSON {
+	const all = 2_100_000_000_000_000_000
+	none := []int{}
+
+	return []blindedJSON{
+		blinded("one hop", none, path("a", none, 0, all, 44)),
+		blinded("two hops, padded alike", none,
+			path("b", none, 1, 5_000_000, 44, 44)),
+		blinded("seven hops, the most lnd writes", none,
+			path("c", none, 1, 2, 40, 40, 40, 40, 40, 40, 40)),
+		blinded("three paths and the feature bit",
+			[]int{8, 25, 262},
+			path("d", []int{0, 9, 16}, 1000, 2000, 30, 44),
+			path("e", []int{7}, 0, 0, 30, 30, 44),
+			path("f", []int{8}, 2000, 1000, 44)),
+		blinded("no data, and a length of 252", none,
+			path("g", none, 0, 1, 0, 252)),
+		blinded("a length of 253", none, path("h", none, 0, 1, 253)),
+		blinded("the longest data that lnd writes", none,
+			path("i", none, 0, 1, 535)),
+	}
+}
+
+func featureVector(bits []int) *lnwire.FeatureVector {
+	raw := lnwire.NewRawFeatureVector()
+	for _, bit := range bits {
+		raw.Set(lnwire.FeatureBit(bit))
+	}
+
+	return lnwire.NewFeatureVector(raw, lnwire.Features)
+}
+
+func publicKey(text string) *btcec.PublicKey {
+	raw, err := hex.DecodeString(text)
+	check(err)
+	key, err := btcec.ParsePubKey(raw)
+	check(err)
+
+	return key
+}
+
+func number(text string) uint64 {
+	var value uint64
+	_, err := fmt.Sscan(text, &value)
+	check(err)
+
+	return value
+}
+
+func lndPath(p pathJSON) *zpay32.BlindedPaymentPath {
+	out := &zpay32.BlindedPaymentPath{
+		FeeBaseMsat:                 p.Base,
+		FeeRate:                     p.Rate,
+		CltvExpiryDelta:             p.Cltv,
+		HTLCMinMsat:                 number(p.Min),
+		HTLCMaxMsat:                 number(p.Max),
+		Features:                    featureVector(p.Features),
+		FirstEphemeralBlindingPoint: publicKey(p.Point),
+	}
+	for _, hop := range p.Hops {
+		data, err := hex.DecodeString(hop.Data)
+		check(err)
+		out.Hops = append(out.Hops, &sphinx.BlindedHopInfo{
+			BlindedNodePub: publicKey(hop.Node),
+			CipherText:     data,
+		})
+	}
+
+	return out
+}
+
+// blinded makes an invoice as lnd's addinvoice does: with no payment secret
+// and no destination, and with a final CLTV delta that nobody may use.
+func blinded(name string, features []int, paths ...pathJSON) blindedJSON {
+	options := []func(*zpay32.Invoice){
+		zpay32.Amount(5_000_000),
+		zpay32.Description("blinded"),
+		zpay32.CLTVExpiry(80),
+		zpay32.Features(featureVector(features)),
+	}
+	for _, p := range paths {
+		options = append(options, zpay32.WithBlindedPaymentPath(lndPath(p)))
+	}
+	invoice, err := zpay32.NewInvoice(
+		&chaincfg.MainNetParams, sha256.Sum256([]byte("preimage "+name)),
+		time.Unix(1_700_000_000, 0), options...,
+	)
+	check(err)
+	text, err := invoice.Encode(zpay32.MessageSigner{
+		SignCompact: func(msg []byte) ([]byte, error) {
+			return ecdsa.SignCompact(nodeKey, chainhash.HashB(msg), true), nil
+		},
+	})
+	check(err)
+
+	return blindedJSON{name, text, nodeHex, features, paths}
+}
+
 func address(f fallbackJSON, params *chaincfg.Params) btcutil.Address {
 	program, err := hex.DecodeString(f.Hex)
 	check(err)
@@ -420,7 +584,58 @@ func craftedInvoices() []craftedJSON {
 		out = append(out, craft(name, withID(id), p, s, d, features))
 	}
 
-	return out
+	// Blinded paths. The pieces are joined here by hand, so that each
+	// invoice has one thing that zpay32's encoder would not write.
+	payinfo := func(featureBytes ...byte) []byte {
+		b := make([]byte, 26, 128)
+		b[25] = 100
+		b = append(b, 0, byte(len(featureBytes)))
+		b = append(b, featureBytes...)
+
+		return append(b, other.SerializeCompressed()...)
+	}
+	join := func(parts ...[]byte) []byte {
+		var b []byte
+		for _, part := range parts {
+			b = append(b, part...)
+		}
+
+		return b
+	}
+	hop := join(other.SerializeCompressed(), []byte{2, 0xaa, 0xbb})
+	one := join(payinfo(), []byte{1}, hop)
+	paths := func(b []byte) field { return field{20, groups(b)} }
+	good := paths(one)
+	route := field{3, groups(join(other.SerializeCompressed(), make([]byte, 18)))}
+	long := join(payinfo(), []byte{1}, other.SerializeCompressed(),
+		[]byte{0xfd, 0, 2, 0xaa, 0xbb})
+	badHop := join(payinfo(), []byte{1}, notAPoint, []byte{2, 0xaa, 0xbb})
+	badBlinding := join(payinfo()[:28], notAPoint, []byte{1}, hop)
+	overMax := join(one)
+	overMax[18] = 0xff
+
+	return append(out,
+		craft("blinded", same, p, d, good),
+		craft("blinded, named", same, p, d, n, good),
+		craft("blinded, with a payment secret", same, p, s, d, good),
+		craft("blinded, with a route", same, p, d, route, good),
+		craft("blinded, two paths in one field", same, p, d,
+			paths(join(one, one))),
+		craft("blinded, an extra byte", same, p, d,
+			paths(join(one, []byte{0}))),
+		craft("blinded, no hops", same, p, d,
+			paths(join(payinfo(), []byte{0}))),
+		craft("blinded, data cut short", same, p, d,
+			paths(one[:len(one)-1])),
+		craft("blinded, long form of a length", same, p, d, paths(long)),
+		craft("blinded, features start with zero", same, p, d,
+			paths(join(payinfo(0, 1), []byte{1}, hop))),
+		craft("blinded, hop not a point", same, p, d, paths(badHop)),
+		craft("blinded, blinding key not a point", same, p, d,
+			paths(badBlinding)),
+		craft("blinded, limit above all bitcoin", same, p, d,
+			paths(overMax)),
+	)
 }
 
 // --- public-key recovery ---------------------------------------------------------
