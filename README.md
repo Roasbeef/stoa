@@ -18,10 +18,10 @@ HTTP 402:
 ## Status
 
 Stoa cannot make a payment yet. Its foundation is built: reading
-BOLT11 invoices and checking their signatures (`bolt11`), the macaroons
-that L402 uses (`macaroon`), the cryptography they need (`stoa_crypto`),
-and a type for values that must not be printed (`stoa_secret`). The
-project's own linter keeps the packages apart.
+BOLT11 invoices, blinded ones included, and checking their signatures
+(`bolt11`), the macaroons that L402 uses (`macaroon`), the cryptography
+they need (`stoa_crypto`), and a type for values that must not be printed
+(`stoa_secret`). The project's own linter keeps the packages apart.
 
 L402's challenges, credentials and token checks (`l402`) are built too.
 Their design, ADR-002, is still a proposal.

@@ -226,20 +226,17 @@ pub fn every_valid_example_has_every_field_test() {
   assert payment_hash.to_bytes(bolt11.payment_hash(invoice))
     == support.bytes(want.hash)
     as name
-  assert stoa_secret.expose(bolt11.payment_secret(invoice))
-    == <<
-      0x1111111111111111111111111111111111111111111111111111111111111111:256,
-    >>
-    as name
+  let secret = <<
+    0x1111111111111111111111111111111111111111111111111111111111111111:256,
+  >>
+  assert support.direct(invoice) == #(secret, want.cltv, want.routes) as name
   assert describe(bolt11.description(invoice)) == want.description as name
   assert bolt11.expires_at(invoice) == want.timestamp + want.expiry as name
-  assert bolt11.final_cltv_delta(invoice) == want.cltv as name
   assert features.bits(bolt11.features(invoice)) == want.features as name
   assert option.map(bolt11.metadata(invoice), stoa_secret.expose)
     == option.map(want.metadata, support.bytes)
     as name
   assert bolt11.fallbacks(invoice) == want.fallbacks as name
-  assert bolt11.routes(invoice) == want.routes as name
   assert bolt11.payee(invoice) == support.bytes(want.payee) as name
   assert stoa_secret.expose(bolt11.text(invoice)) == example.invoice as name
 }

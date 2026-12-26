@@ -14,6 +14,7 @@ import gleam/list
 import gleam/string
 import simplifile
 import stoa_crypto
+import stoa_secret
 
 const alphabet: String = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
 
@@ -38,6 +39,16 @@ pub fn read(text: String) -> Result(VerifiedInvoice, String) {
         Error(error) -> Error(string.inspect(error))
       }
   }
+}
+
+/// The payment secret, the final CLTV delta and the routes of an invoice
+/// that must not be blinded.
+pub fn direct(
+  invoice: VerifiedInvoice,
+) -> #(BitArray, Int, List(List(bolt11.Hop))) {
+  let assert bolt11.Direct(payment_secret:, final_cltv_delta:, routes:) =
+    bolt11.destination(invoice)
+  #(stoa_secret.expose(payment_secret), final_cltv_delta, routes)
 }
 
 /// One tagged field, with a length that matches its data.

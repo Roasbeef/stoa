@@ -129,10 +129,9 @@ pub fn every_lnd_invoice_has_the_fields_it_was_made_from_test() {
   assert option.map(bolt11.amount(invoice), msat.to_int) == amount as name
   assert bolt11.timestamp(invoice) == want.timestamp as name
   assert bolt11.expires_at(invoice) == want.timestamp + want.expiry as name
-  assert bolt11.final_cltv_delta(invoice) == want.cltv as name
-  assert payment_hash.to_bytes(bolt11.payment_hash(invoice)) == want.hash
+  assert support.direct(invoice) == #(want.secret, want.cltv, want.routes)
     as name
-  assert stoa_secret.expose(bolt11.payment_secret(invoice)) == want.secret
+  assert payment_hash.to_bytes(bolt11.payment_hash(invoice)) == want.hash
     as name
   case bolt11.description(invoice) {
     Inline(text) -> {
@@ -150,7 +149,6 @@ pub fn every_lnd_invoice_has_the_fields_it_was_made_from_test() {
     as name
   assert features.bits(bolt11.features(invoice)) == want.features as name
   assert bolt11.fallbacks(invoice) == want.fallbacks as name
-  assert bolt11.routes(invoice) == want.routes as name
   assert bolt11.payee(invoice) == want.payee as name
 }
 
@@ -196,6 +194,23 @@ pub fn each_crafted_invoice_has_its_own_result_test() {
     #("unnamed, recovery id 3", "NotRecoverable", False),
     #("unnamed, recovery id 4", "InvalidRecoveryId", False),
     #("unnamed, recovery id 5", "InvalidRecoveryId", False),
+    #("blinded", "payee", True),
+    #("blinded, named", "payee", True),
+    #(
+      "blinded, with a payment secret",
+      "NotWithBlindedPath(PaymentSecretField)",
+      True,
+    ),
+    #("blinded, with a route", "NotWithBlindedPath(RouteField)", False),
+    #("blinded, two paths in one field", "payee", True),
+    #("blinded, an extra byte", "WrongFieldLength(BlindedPathField)", True),
+    #("blinded, no hops", "EmptyBlindedPath", True),
+    #("blinded, data cut short", "WrongFieldLength(BlindedPathField)", True),
+    #("blinded, long form of a length", "NotMinimal(BlindedPathField)", False),
+    #("blinded, features start with zero", "NotMinimal(BlindedPathField)", True),
+    #("blinded, hop not a point", "InvalidBlindedPathKey", False),
+    #("blinded, blinding key not a point", "InvalidBlindedPathKey", False),
+    #("blinded, limit above all bitcoin", "AmountTooLarge", True),
   ]
   let results = list.map(crafted(), fn(entry) { #(entry.0, entry.2, entry.3) })
   use #(name, result, lnd) <- list.each(expected)

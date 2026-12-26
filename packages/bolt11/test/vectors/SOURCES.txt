@@ -15,6 +15,11 @@ lnd_invoices.json
   encoder wrote each invoice, and the program recorded each field that it
   gave the encoder.
 
+lnd_blinded_invoices.json
+  Made by the same program, with blinded paths. The seed for each key and
+  each hop's data is in the program. The data is not really encrypted, and
+  neither lnd nor Stoa looks inside it.
+
 crafted_invoices.json
   Made by the same program. zpay32 will not make these invoices, so the
   program has its own encoder. It uses btcutil v1.1.6 for bech32 (ISC) and
@@ -25,4 +30,9 @@ recovery.json
   Made by the same program with btcec v2.5.0, which uses decred's
   dcrec/secp256k1 v4.4.0 (ISC). An empty `key` means that it found none.
 
-Run `scripts/vectors/run.sh <directory>` to make the last three again.
+The example in blinded_path_test.gleam
+  The invoice in blip-0039.md from lightning/blips at commit
+  ca04f374d03001ddbed60ff109da58bd9c390c9a, with the values from its
+  breakdown. Licence: CC0 1.0, by Elle Mouton.
+
+Run `scripts/vectors/run.sh <directory>` to make the last four files again.

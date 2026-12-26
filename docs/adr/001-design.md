@@ -525,3 +525,53 @@ other payment.
   caller. Running a seed twice must give the same order of messages. A
   short test with Weft must show this first. If it cannot, the runtime's
   design changes before any of it is built.
+
+## Addendum: 2026-12-24, blinded invoices
+
+`bolt11` now reads blinded paths, which bLIP-39 adds to BOLT11 as the `b`
+field. The bLIP is a draft, and this follows it at commit `ca04f37` of
+lightning/blips. lnd makes these invoices, and a service that sells
+something over an anonymous network needs them: an ordinary invoice gives
+the public key of the node that is paid.
+
+This replaces one rule above. An invoice has exactly one payment hash, and
+**either one payment secret or at least one blinded path.** It never has
+both, and an invoice with neither is still refused.
+
+- **The two kinds are one type with two variants.** The payment secret, the
+  final CLTV delta and the routes are in one, and the blinded paths are in
+  the other. A caller cannot read a value that means nothing for the
+  invoice it has, such as the default final delta of a blinded one.
+- **A payment secret or a route beside a blinded path is refused.** The
+  bLIP forbids both. lnd accepts the first. A wallet that used either one
+  would go around the path.
+- **A final CLTV delta beside a path is dropped, not refused.** The bLIP
+  says that it means nothing, and lnd still writes one.
+- **The feature bit is not required.** The bLIP does not give its number,
+  and its own example does not set it. lnd uses 262 and 263. If the bit is
+  there and even, `features.unsupported` reports it like any other.
+
+### Before paying
+
+- **The payee of a blinded invoice does not identify anyone.** It is
+  usually a key made for that invoice. A caller that expects a payee cannot
+  build a `Payable` from a blinded invoice. The policy must say that only
+  the channel identifies the sender. A blinded path gives no more
+  assurance about the sender than any other invoice does.
+- **The limits on fees and delay cover the path's own.** A path gives the
+  fee and the delay for all of its hops. The policy adds them to those of
+  the route to the introduction node before it checks its limits.
+- **The wallet must pay into a path.** One that does not support blinded
+  paths must refuse the invoice. It may never fall back to paying the
+  payee's key.
+- **The path's features are checked too,** with the same list of what the
+  wallet supports.
+
+### Before accepting
+
+- **A service that wants to hide its node must check its own invoices.** A
+  wallet can return an ordinary invoice, or a path that starts at the
+  service's own node. The service must check that the destination is
+  blinded, that neither the payee nor any introduction node is its own
+  node, and that each path has as many hops as it needs. `bolt11` gives it
+  those values and makes no such decision itself.
